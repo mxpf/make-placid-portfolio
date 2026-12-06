@@ -1,17 +1,15 @@
-# Make Placid Core
+# Shared design settings for Make Placid
 
-This package is the versioned foundation for Make Placid implementations.
+This package keeps common colour choices consistent between Make Placid and websites built from it. It currently provides colour roles and palette files. Shared content, media and website-export features are planned for later releases.
 
-It currently establishes the semantic visual contract used by the demo and
-downstream portfolios. Future releases will add the shared content, media, and
-static-export modules. Implementations should set `--ground`, `--ink`,
-`--body-ink`, `--quiet-ink`, `--link-ink`, and `--focus-ink`; component styles
-consume the semantic names rather than a site's raw colors.
+## Colours with a purpose
 
-## Governing palette
+A role names what a colour is for: page background, main text, secondary text, links or keyboard focus. A site supplies its colours for those roles, and its components use the same names. That makes it easier to change an appearance without choosing new colours separately for every element.
 
-Make Placid uses [Thinkinghaus palette v0.6](https://keeping.haus/thinkinghaus-palette/) as its governing color reference. [`thinkinghaus-v0.6.css`](thinkinghaus-v0.6.css) and [`thinkinghaus-v0.6.tokens.json`](thinkinghaus-v0.6.tokens.json) are pinned byte-for-byte from upstream commit [`7ac354f`](https://github.com/mxpf/thinkinghaus-palette/tree/7ac354fa15ac0798db84ed4291215d8a44f35947), the same release that governs the upstream Figma export. Builds never depend on GitHub at runtime; package consumers can import the stable `./thinkinghaus.css` and `./thinkinghaus.tokens.json` export paths.
+Standard links match the body text and are underlined. Ochre marks focus and warnings, moss indicates success, clay indicates errors and slate carries information. Pale colours are reserved for decoration. A filled control needs the matching text colour specified for that fill.
 
-The governing anchors are ivory/neutral-0 `#F4EDDF`, body/neutral-400 `#AFADA6`, taupe/neutral-500 `#9C9281`, and charcoal/neutral-1000 `#1C1811`. Components use semantic roles through [`tokens.css`](tokens.css): standard links match body copy (`#474135` light / `#AFADA6` dark) and rely on underlining for recognition; ochre focus and warning remain `#785800` / `#B79142`, moss success `#506624` / `#97AA74`, clay error `#9B4127` / `#D2836C`, and slate information `#446081` / `#8CA3C0`.
+## The palette reference
 
-Use `600` accents on light backgrounds and `400` accents on dark backgrounds. Keep faint roles decorative. Use dedicated fill tokens together with their `on-*-fill` foregrounds; do not turn text-accent colors into arbitrary button fills. New controls should follow the [Thinkinghaus UI guidance](https://keeping.haus/thinkinghaus-ui/).
+The package includes exact copies of [Thinkinghaus palette v0.6](https://github.com/mxpf/thinkinghaus-palette/tree/7ac354fa15ac0798db84ed4291215d8a44f35947). The files are included here, so a website does not need to fetch them from GitHub while someone is visiting it.
+
+The [technical reference](TECHNICAL.md) lists the colour values, role names and import paths, along with guidance for using them.
