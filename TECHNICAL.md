@@ -236,6 +236,8 @@ Standalone images open in an enlarged view on desktop and mobile. Set `detail: f
 
 The whole grid uses one aspect ratio and equal-width columns. Each image can have its own fit, position, and scale.
 
+<a id="mobileGalleryLabel"></a>
+
 ### Image row
 
 ```yaml
@@ -285,6 +287,8 @@ Set `detail: true` on an image to open it in the enlarged view.
 ```
 
 Mix images, hosted videos, and YouTube embeds in one row. Set `detail: true` on the images you want to enlarge. Hosted videos in rows autoplay by default. Set `autoplay: false` to start on click.
+
+<a id="playbackRate"></a>
 
 ### Hosted video
 

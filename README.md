@@ -12,6 +12,8 @@ Make Placid gives each project room for a short explanation, images, motion and 
 
 The template includes project pages, an About page and a homepage with an optional introduction. Project galleries can hold individual images, rows, grids, mobile swipe galleries, hosted videos, YouTube videos and animated advertising examples.
 
+You can give each [mobile gallery a name](TECHNICAL.md#mobileGalleryLabel) and adjust [video playback speed](TECHNICAL.md#playbackRate).
+
 Visitors can enlarge images, move between projects and use the site with a keyboard. There are light and dark appearances, plus support for visitors who prefer reduced motion. The build prepares smaller image copies for smaller screens and checks for missing content and files.
 
 ## Making it yours
