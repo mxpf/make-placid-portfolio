@@ -13,9 +13,9 @@
   "scripts": {
     "dev": "next dev --webpack",
     "images": "node scripts/generate-responsive-images.mjs",
-    "build": "npm run images && next build && node scripts/prune-responsive-source-images.mjs out",
+    "build": "npm run images && next build && node scripts/prune-responsive-source-images.mjs out && node scripts/flatten-segment-prefetch-files.mjs out",
     "verify:export": "node scripts/verify-static-export.mjs",
-    "test": "npm run build && npm run verify:export && node --test tests/rendered-html.test.mjs",
+    "test": "npm run build && npm run verify:export && node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
     "test:all": "npm test && npm run test:e2e",
     "lint": "eslint .",

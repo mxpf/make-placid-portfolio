@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test("core pages have no automatically detectable accessibility violations", async ({ page }) => {
   test.setTimeout(60_000);
@@ -174,6 +174,9 @@ test("About restores the position when the return page grows", async ({ page }) 
   expect(before).toBeGreaterThan(0);
   await page.getByRole("link", { name: "About & contact" }).click();
   await expect(page).toHaveURL(/\/about\/$/);
+  // Close must use the hydrated handler (a client navigation that keeps the injected
+  // style), not the pre-hydration fallback, which reloads the page.
+  await waitForHydration(page, "site-about-close");
 
   const stylesheet = await page.addStyleTag({ content: ".home-grid { height: 100vh; overflow: clip; }" });
   await page.getByRole("button", { name: "Close" }).click();
@@ -329,3 +332,11 @@ test("About publishes route-specific social metadata", async ({ page }) => {
   await expect(page.locator("meta[property='og:url']")).toHaveAttribute("content", /\/about\/$/);
   await expect(page.locator("meta[property='og:title']")).toHaveAttribute("content", /About & contact/);
 });
+
+// React attaches its props to an element when it hydrates.
+async function waitForHydration(page: Page, id: string) {
+  await page.waitForFunction((elementId) => {
+    const element = document.getElementById(elementId);
+    return !!element && Object.keys(element).some((key) => key.startsWith("__reactProps"));
+  }, id);
+}
