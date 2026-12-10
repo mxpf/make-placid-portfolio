@@ -2,18 +2,15 @@
 
 The MIT License in `LICENSE` applies to the portfolio software. It does not replace the licenses or terms governing the third-party materials listed below.
 
-## Instrument Sans
+## Instrument Sans and Instrument Serif
 
-The distributable template includes Instrument Sans Regular as its default typeface.
+The template self-hosts two typefaces from `app/fonts/`. Text uses the variable Instrument Sans (weights 400 to 700, widths 75 to 100); the site name uses Instrument Serif Regular. Both were converted from the TrueType files in the Google Fonts repository to WOFF2 without changing their outlines.
 
-- Copyright 2022 The Instrument Sans Project Authors
-- Designed by Rodrigo Fuenzalida with direction from Jordan Egstad
-- Source: https://github.com/Instrument/instrument-sans
-- License: SIL Open Font License 1.1
+- Instrument Sans: Copyright 2022 The Instrument Sans Project Authors. Designed by Rodrigo Fuenzalida with direction from Jordan Egstad. Source: https://github.com/Instrument/instrument-sans
+- Instrument Serif: Copyright 2022 The Instrument Serif Project Authors. Designed by Rodrigo Fuenzalida and Jordan Egstad. Source: https://github.com/Instrument/instrument-serif
+- License: SIL Open Font License 1.1. The full texts are `app/fonts/OFL-InstrumentSans.txt` and `app/fonts/OFL-InstrumentSerif.txt`.
 
-The complete font license is included at `public/fonts/OFL.txt`.
-
-The optional file `public/fonts/portfolio-custom.woff2` is intentionally excluded from version control. It is reserved for a font that an individual site owner is independently licensed to use and distribute through their own website. It is not part of the template.
+The optional file `public/fonts/portfolio-custom.woff2` is excluded from version control. It is reserved for a font that an individual site owner is licensed to serve from their own website. It is not part of the template. Fonts loaded from a hosted kit through `fonts.stylesheet` in `content/site.yml` are not part of the template either.
 
 ## Unsplash demonstration photographs
 

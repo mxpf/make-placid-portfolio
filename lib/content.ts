@@ -178,6 +178,11 @@ export type SiteConfig = {
   socialImageAlt: string;
   favicon: string;
   appleTouchIcon: string;
+  fonts: {
+    stylesheet?: string;
+    body?: string;
+    display?: string;
+  };
 };
 
 const contentRoot = path.join(process.cwd(), "content");
@@ -282,6 +287,7 @@ export function getSiteConfig(): SiteConfig {
     socialImageAlt: data.socialImageAlt ?? `${data.name} portfolio`,
     favicon: data.favicon ?? "/favicon.png",
     appleTouchIcon: data.appleTouchIcon ?? "/apple-touch-icon.png",
+    fonts: data.fonts ?? {},
   } as SiteConfig;
 }
 

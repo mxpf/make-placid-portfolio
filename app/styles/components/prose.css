@@ -17,7 +17,7 @@
 .project-summary h2,
 .about-copy h1,
 .about-copy h2 {
-  color: var(--dark);
+  color: var(--ink);
   font: inherit;
   font-weight: 400;
 }

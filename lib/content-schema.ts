@@ -150,6 +150,17 @@ const projectSchema = z.strictObject({
   }
 });
 
+// A CSS font-family list such as `"untitled-sans", var(--font-instrument-sans), sans-serif`.
+// Characters that could end the declaration or open a new rule are refused.
+const fontFamilyList = z.string().min(1).regex(/^[\w\s,"'().-]+$/, "font family lists may contain only names, quotes, commas, spaces and var(...)");
+
+const fontsSchema = z.strictObject({
+  // A hosted font kit, such as an Adobe Fonts project stylesheet.
+  stylesheet: z.string().url().refine((value) => value.startsWith("https://"), "font stylesheets must use https").optional(),
+  body: fontFamilyList.optional(),
+  display: fontFamilyList.optional(),
+});
+
 const siteSchema = z.strictObject({
   name: z.string().min(1),
   description: z.string().min(1),
@@ -169,6 +180,7 @@ const siteSchema = z.strictObject({
   socialImageAlt: z.string().min(1).optional(),
   favicon: localPath.optional(),
   appleTouchIcon: localPath.optional(),
+  fonts: fontsSchema.optional(),
 });
 
 function formatError(label: string, error: z.ZodError) {

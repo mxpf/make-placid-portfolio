@@ -6,7 +6,7 @@
   inset: 0;
   width: 100%;
   cursor: pointer;
-  background: color-mix(in srgb, var(--dark) 14%, var(--light));
+  background: color-mix(in srgb, var(--ink) 14%, var(--ground));
 }
 
 .video-poster img {
@@ -22,8 +22,8 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--dark) 78%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--light) 36%, transparent);
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ground) 36%, transparent);
   transform: translate(-50%, -50%);
   transition: background 180ms ease, transform 180ms ease;
 }
@@ -36,13 +36,13 @@
   height: 0;
   border-top: 13px solid transparent;
   border-bottom: 13px solid transparent;
-  border-left: 21px solid var(--light);
+  border-left: 21px solid var(--ground);
   content: "";
   transform: translate(-36%, -50%);
 }
 
 .video-poster:hover .play-triangle {
-  background: var(--dark);
+  background: var(--ink);
   transform: translate(-50%, -50%) scale(1.06);
 }
 
@@ -73,13 +73,13 @@
   place-items: center;
   border-radius: 50%;
   cursor: pointer;
-  color: var(--light);
-  background: color-mix(in srgb, var(--dark) 78%, transparent);
+  color: var(--ground);
+  background: color-mix(in srgb, var(--ink) 78%, transparent);
   transition: background 180ms ease, transform 180ms ease;
 }
 
 .video-autoplay-toggle:hover {
-  background: var(--dark);
+  background: var(--ink);
   transform: scale(1.06);
 }
 

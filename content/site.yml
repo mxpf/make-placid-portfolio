@@ -19,3 +19,8 @@ socialImage: "/og.png"
 socialImageAlt: "Make Placid — an elegant minimalist portfolio template"
 favicon: "/favicon.png"
 appleTouchIcon: "/apple-touch-icon.png"
+# Optional: use your own fonts. See docs/customizing.md.
+# fonts:
+#   stylesheet: "https://use.typekit.net/your-kit-id.css"
+#   body: '"your-text-font", var(--font-instrument-sans), sans-serif'
+#   display: '"your-name-font", var(--font-instrument-serif), serif'

@@ -7,11 +7,13 @@ import { getSiteConfig } from "@/lib/content";
 import { absoluteSiteUrl, withBasePath } from "@/lib/base-path";
 import "./globals.css";
 
+// Both typefaces are SIL Open Font License files served from this site.
+// Text uses the variable Instrument Sans (weights 400 to 700, widths 75 to 100).
 const instrumentSans = localFont({
   src: [
     {
-      path: "../public/fonts/InstrumentSans-Regular.woff2",
-      weight: "400",
+      path: "./fonts/InstrumentSans-Variable.woff2",
+      weight: "400 700",
       style: "normal",
     },
   ],
@@ -21,6 +23,31 @@ const instrumentSans = localFont({
   display: "swap",
   preload: true,
 });
+
+// The site name uses Instrument Serif.
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "./fonts/InstrumentSerif-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-instrument-serif",
+  fallback: ["Georgia", "Times New Roman"],
+  adjustFontFallback: "Times New Roman",
+  display: "swap",
+  preload: true,
+});
+
+// Font tokens from content/site.yml. The schema allows only font-family lists.
+function fontTokenStyle(fonts: { body?: string; display?: string }) {
+  const declarations = [
+    fonts.body ? `--font-body:${fonts.body}` : "",
+    fonts.display ? `--font-display:${fonts.display}` : "",
+  ].filter(Boolean);
+  return declarations.length ? `:root{${declarations.join(";")}}` : "";
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = getSiteConfig();
@@ -68,14 +95,25 @@ export default function RootLayout({
   const customFontEnabled = process.env.NEXT_PUBLIC_PORTFOLIO_CUSTOM_FONT === "true";
   const htmlClassName = [
     instrumentSans.variable,
+    instrumentSerif.variable,
     customFontEnabled ? "custom-font" : "",
   ].filter(Boolean).join(" ");
+  const fontTokens = fontTokenStyle(site.fonts);
 
   return (
     <html lang={site.language} className={htmlClassName} data-theme="light" suppressHydrationWarning>
-      {customFontEnabled ? (
+      {customFontEnabled || site.fonts.stylesheet || fontTokens ? (
         <head>
-          <style>{`@font-face{font-family:"Portfolio Custom";src:url("${withBasePath("/fonts/portfolio-custom.woff2")}") format("woff2");font-style:normal;font-weight:400;font-display:swap}`}</style>
+          {site.fonts.stylesheet ? (
+            <>
+              <link rel="preconnect" href={new URL(site.fonts.stylesheet).origin} crossOrigin="" />
+              <link rel="stylesheet" href={site.fonts.stylesheet} />
+            </>
+          ) : null}
+          {customFontEnabled ? (
+            <style>{`@font-face{font-family:"Portfolio Custom";src:url("${withBasePath("/fonts/portfolio-custom.woff2")}") format("woff2");font-style:normal;font-weight:400;font-display:swap}`}</style>
+          ) : null}
+          {fontTokens ? <style>{fontTokens}</style> : null}
         </head>
       ) : null}
       <body>

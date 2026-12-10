@@ -38,8 +38,8 @@ test("content links use underlined body copy color in both themes", async ({ pag
       linkColor: getComputedStyle(element).color,
       paragraphColor: getComputedStyle(element.parentElement!).color,
     }))).toEqual(expect.objectContaining({
-      linkColor: theme === "light" ? "rgb(71, 65, 53)" : "rgb(175, 173, 166)",
-      paragraphColor: theme === "light" ? "rgb(71, 65, 53)" : "rgb(175, 173, 166)",
+      linkColor: theme === "light" ? "rgb(47, 47, 45)" : "rgb(216, 216, 212)",
+      paragraphColor: theme === "light" ? "rgb(47, 47, 45)" : "rgb(216, 216, 212)",
     }));
     const decoration = await link.evaluate((element) => getComputedStyle(element).textDecorationLine);
     expect(decoration).toContain("underline");
@@ -143,7 +143,7 @@ test("About remembers the position before app scripts load", async ({ page }) =>
   await expect(page).toHaveURL(/\/about\/$/);
   await page.getByRole("button", { name: "Close" }).click();
   await expect(page).toHaveURL("/");
-  await expect.poll(() => page.evaluate((position) => Math.abs(window.scrollY - position), before)).toBeLessThanOrEqual(2);
+  await expect.poll(() => scrollDistance(page, before)).toBeLessThanOrEqual(2);
 });
 
 test("About can close before its own app scripts load", async ({ page }) => {
@@ -162,7 +162,7 @@ test("About can close before its own app scripts load", async ({ page }) => {
   loadScripts = true;
   await page.getByRole("button", { name: "Close" }).click();
   await expect(page).toHaveURL("/");
-  await expect.poll(() => page.evaluate((position) => Math.abs(window.scrollY - position), before)).toBeLessThanOrEqual(2);
+  await expect.poll(() => scrollDistance(page, before)).toBeLessThanOrEqual(2);
 });
 
 test("About restores the position when the return page grows", async ({ page }) => {
@@ -189,7 +189,7 @@ test("About restores the position when the return page grows", async ({ page }) 
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(before);
 
   await stylesheet.evaluate((style) => { style.parentNode?.removeChild(style); });
-  await expect.poll(() => page.evaluate((position) => Math.abs(window.scrollY - position), before)).toBeLessThanOrEqual(2);
+  await expect.poll(() => scrollDistance(page, before)).toBeLessThanOrEqual(2);
 });
 
 test("video embeds load only after an explicit action", async ({ page }) => {
@@ -339,4 +339,14 @@ async function waitForHydration(page: Page, id: string) {
     const element = document.getElementById(elementId);
     return !!element && Object.keys(element).some((key) => key.startsWith("__reactProps"));
   }, id);
+}
+
+// Close may finish with a client navigation or, before hydration, a full page load.
+// A poll that lands mid-navigation retries instead of failing.
+async function scrollDistance(page: Page, position: number) {
+  try {
+    return await page.evaluate((target) => Math.abs(window.scrollY - target), position);
+  } catch {
+    return Number.POSITIVE_INFINITY;
+  }
 }

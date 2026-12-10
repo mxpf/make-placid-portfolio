@@ -1,6 +1,67 @@
-/* Design tokens: colour roles come from the core package; sizes, spacing and timing live here. */
-@import "../../packages/core/tokens.css";
+/*
+ * Make Placid design tokens.
+ *
+ * Components use these names, never raw values. To restyle a fork, change the
+ * values here or override them in app/styles/site.css, which loads last.
+ */
 
+/* Type. --font-instrument-sans and --font-instrument-serif come from next/font
+ * in app/layout.tsx. To use your own fonts, see docs/customizing.md. */
+:root {
+  --font-body: var(--font-instrument-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-size-body: 18px;
+  --line-height-body: 24px;
+  --font-size-display: 22px;
+}
+
+/* Colour roles: light theme (the default). */
+:root,
+:root[data-theme="light"] {
+  --ground: #fafaf9;          /* page background */
+  --surface: #f2f2f0;         /* placeholders and quiet panels */
+  --surface-raised: #e8e8e5;  /* controls and raised panels */
+  --ink: #1b1b1a;             /* names, headings and strongest text */
+  --body-ink: #2f2f2d;        /* running text */
+  --quiet-ink: #63635f;       /* subtitles, captions and labels */
+  --faint-ink: #8c8c87;       /* decoration only, never body text */
+  --link: #2f2f2d;            /* underlined links */
+  --focus: #3358d4;           /* keyboard focus ring */
+  --divider: #e1e1de;         /* rules and borders */
+  --divider-strong: #c9c9c5;  /* hovered rules and borders */
+  --control-border: #7a7a75;  /* form and media control outlines */
+  --selection: #dadad6;       /* selected text background */
+  color-scheme: light;
+}
+
+/* Colour roles: dark theme. */
+:root[data-theme="dark"] {
+  --ground: #131312;
+  --surface: #1b1b1a;
+  --surface-raised: #262624;
+  --ink: #f3f3f0;
+  --body-ink: #d8d8d4;
+  --quiet-ink: #a2a29d;
+  --faint-ink: #6f6f6b;
+  --link: #d8d8d4;
+  --focus: #8ea6f2;
+  --divider: #2c2c2a;
+  --divider-strong: #42423f;
+  --control-border: #8c8c87;
+  --selection: #3a3a37;
+  color-scheme: dark;
+}
+
+/* Roles derived from the ones above. */
+:root {
+  --link-hover: var(--ink);
+  --selection-ink: var(--ink);
+  --tap-highlight: color-mix(in srgb, var(--faint-ink) 18%, transparent);
+  --toggle-track: var(--surface-raised);
+  --toggle-thumb: var(--quiet-ink);
+}
+
+/* Spacing, layout and timing. */
 :root {
   --page-gutter: 24px;
   --column-gap: 24px;

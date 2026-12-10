@@ -5,24 +5,25 @@
 }
 
 html {
-  background: var(--light);
-  color: var(--dark);
-  font-family: var(--font-instrument-sans), Arial, Helvetica, sans-serif;
-  font-size: 18px;
-  line-height: 24px;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   scroll-behavior: auto;
   -webkit-tap-highlight-color: var(--tap-highlight);
 }
 
+/* Optional private font file; see docs/customizing.md. */
 html.custom-font {
-  font-family: "Portfolio Custom", var(--font-instrument-sans), Arial, Helvetica, sans-serif;
+  --font-body: "Portfolio Custom", var(--font-instrument-sans), "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: var(--light);
-  color: var(--dark);
+  background: var(--ground);
+  color: var(--ink);
 }
 
 ::selection {
@@ -100,13 +101,13 @@ iframe {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: color-mix(in srgb, var(--dark) 8%, var(--light));
+  background: color-mix(in srgb, var(--ink) 8%, var(--ground));
 }
 
 .placeholder[data-tone="2"] {
-  background: color-mix(in srgb, var(--dark) 12%, var(--light));
+  background: color-mix(in srgb, var(--ink) 12%, var(--ground));
 }
 
 .placeholder[data-tone="3"] {
-  background: color-mix(in srgb, var(--dark) 17%, var(--light));
+  background: color-mix(in srgb, var(--ink) 17%, var(--ground));
 }

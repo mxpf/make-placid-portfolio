@@ -13,7 +13,7 @@ body.detail-open {
   overflow: hidden;
   overscroll-behavior: none;
   padding: var(--spacing-1) var(--page-gutter);
-  background: var(--light);
+  background: var(--ground);
 }
 
 .detail-layer:focus {
@@ -40,7 +40,7 @@ body.detail-open {
   border: 1px solid var(--control-border);
   border-radius: 999px;
   cursor: pointer;
-  color: var(--dark);
+  color: var(--ink);
   background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
   backdrop-filter: blur(12px);
   font-size: 14px;
@@ -48,7 +48,7 @@ body.detail-open {
 }
 
 .detail-close-control:hover {
-  border-color: var(--divider-hover);
+  border-color: var(--divider-strong);
   background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
 }
 
@@ -76,7 +76,7 @@ body.detail-open {
   padding: 9px 14px;
   border: 1px solid var(--control-border);
   border-radius: 999px;
-  color: var(--dark);
+  color: var(--ink);
   background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
   backdrop-filter: blur(12px);
   font-size: 14px;
@@ -96,7 +96,7 @@ body.detail-open {
 .detail-navigation button:not(:disabled) { cursor: pointer; }
 .detail-navigation button:not(:disabled):hover,
 .detail-navigation button:not(:disabled):focus-visible {
-  border-color: var(--divider-hover);
+  border-color: var(--divider-strong);
   background: color-mix(in srgb, var(--surface-raised) 72%, transparent);
 }
 

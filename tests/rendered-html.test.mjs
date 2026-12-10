@@ -174,8 +174,8 @@ test("ships reusable, accessible media interaction configuration", async () => {
     readFile(new URL("../lib/content-schema.ts", import.meta.url), "utf8"),
     readFile(new URL("../lib/content.ts", import.meta.url), "utf8"),
     readStyles(),
-    readFile(new URL("../packages/core/tokens.css", import.meta.url), "utf8"),
-    readFile(new URL("../README.md", import.meta.url), "utf8"),
+    readFile(new URL("../app/styles/tokens.css", import.meta.url), "utf8"),
+    readFile(new URL("../TECHNICAL.md", import.meta.url), "utf8"),
   ]);
 
   assert.match(html, /role="region" aria-roledescription="carousel" aria-label="Selected detail views"/);
@@ -190,8 +190,7 @@ test("ships reusable, accessible media interaction configuration", async () => {
   assert.match(styles, /-webkit-tap-highlight-color: var\(--tap-highlight\)/);
   assert.match(styles, /\.mobile-swipe-gallery \.image-row-track\s*\{[^}]*width: auto;[^}]*margin-inline-end: calc\(-1 \* var\(--page-gutter\)\);[^}]*overflow-x: auto;/s);
   assert.match(styles, /\.autoplay-video video\[role="button"\]:focus-visible/);
-  assert.match(tokens, /--tap-highlight: color-mix\(in srgb, var\(--th-neutral-300\) 18%, transparent\)/);
-  assert.match(tokens, /--tap-highlight: color-mix\(in srgb, var\(--th-neutral-700\) 24%, transparent\)/);
+  assert.match(tokens, /--tap-highlight: color-mix\(in srgb, var\(--faint-ink\) 18%, transparent\)/);
   assert.match(readme, /mobileGalleryLabel/);
   assert.match(readme, /playbackRate/);
 });
@@ -216,7 +215,7 @@ test("publishes search-engine discovery routes", async () => {
 });
 
 test("ships a verified and maintainable publication path", async () => {
-  const [packageJson, config, basePath, verifier, pruner, publishWorkflow, auditWorkflow, qualityWorkflow, schema, markdown, changelog, transitionLink, keyboardNavigation, palette, paletteTokens, corePackage] = await Promise.all([
+  const [packageJson, config, basePath, verifier, pruner, publishWorkflow, auditWorkflow, qualityWorkflow, schema, markdown, changelog, transitionLink, keyboardNavigation] = await Promise.all([
     readFile(new URL("../package.json", import.meta.url), "utf8"),
     readFile(new URL("../next.config.ts", import.meta.url), "utf8"),
     readFile(new URL("../lib/base-path.ts", import.meta.url), "utf8"),
@@ -230,9 +229,6 @@ test("ships a verified and maintainable publication path", async () => {
     readFile(new URL("../CHANGELOG.md", import.meta.url), "utf8"),
     readFile(new URL("../components/TransitionLink.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/useProjectKeyboardNavigation.ts", import.meta.url), "utf8"),
-    readFile(new URL("../packages/core/thinkinghaus-v0.6.css", import.meta.url), "utf8"),
-    readFile(new URL("../packages/core/thinkinghaus-v0.6.tokens.json", import.meta.url), "utf8"),
-    readFile(new URL("../packages/core/package.json", import.meta.url), "utf8"),
   ]);
 
   assert.match(packageJson, /"version": "2\.0\.0-alpha\.1"/);
@@ -261,19 +257,8 @@ test("ships a verified and maintainable publication path", async () => {
   assert.match(transitionLink, /href=\{href\}/);
   assert.doesNotMatch(transitionLink, /href=\{renderedHref\}/);
   assert.doesNotMatch(keyboardNavigation, /router\.push\(withBasePath/);
-  assert.match(palette, /Thinkinghaus palette v0\.6/);
-  assert.match(palette, /--th-neutral-150: #D9D2C6/);
-  assert.match(palette, /--th-neutral-200: #D0CBBF/);
-  assert.match(palette, /--th-neutral-300: #BFBCB3/);
-  assert.match(palette, /--th-patina-600: #1A6A5E/);
-  assert.match(palette, /--th-link: var\(--th-body\)/);
-  assert.match(palette, /--th-link: var\(--th-neutral-800\)/);
-  const parsedPaletteTokens = JSON.parse(paletteTokens);
-  assert.equal(parsedPaletteTokens.version, "0.6");
-  assert.equal(parsedPaletteTokens.modes.dark.link, "body");
-  assert.equal(parsedPaletteTokens.modes.light.link, "neutral-800");
-  assert.match(corePackage, /"thinkinghaus-v0\.6\.css"/);
-  assert.match(corePackage, /"thinkinghaus-v0\.6\.tokens\.json"/);
+  // The Thinkinghaus palette belongs to maxpfennig.haus, not to the template.
+  await assert.rejects(access(new URL("../packages/core/thinkinghaus-v0.6.css", import.meta.url)));
   await access(new URL("../public/.nojekyll", import.meta.url));
 });
 
@@ -336,7 +321,7 @@ test("keeps identity copy in the content layer", async () => {
     readFile(new URL("../components/ScrollReveal.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/ProjectExperience.tsx", import.meta.url), "utf8"),
     readStyles(),
-    readFile(new URL("../packages/core/tokens.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/styles/tokens.css", import.meta.url), "utf8"),
     readFile(new URL("../content/site.yml", import.meta.url), "utf8"),
     readFile(new URL("../lib/content.ts", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
@@ -365,14 +350,13 @@ test("keeps identity copy in the content layer", async () => {
   assert.match(page, /<section className="home-intro" aria-labelledby="home-intro-title">/);
   assert.doesNotMatch(page, /className="home-intro"[^>]*data-reveal/);
   assert.doesNotMatch(page, /dataReveal=/);
-  assert.match(coreTokens, /7ac354f/);
-  assert.match(coreTokens, /--ground: var\(--th-ivory\)/);
-  assert.match(coreTokens, /--ink: var\(--th-charcoal\)/);
-  assert.match(coreTokens, /--body-ink: var\(--th-neutral-800\)/);
-  assert.match(coreTokens, /--quiet-ink: var\(--th-neutral-700\)/);
-  assert.match(coreTokens, /--link-ink: var\(--th-link\)/);
-  assert.match(coreTokens, /--focus-ink: var\(--th-ochre-600\)/);
-  assert.match(coreTokens, /--divider: var\(--th-neutral-200\)/);
+  for (const role of ["ground", "surface", "surface-raised", "ink", "body-ink", "quiet-ink", "faint-ink", "link", "focus", "divider", "divider-strong", "control-border", "selection"]) {
+    assert.match(coreTokens, new RegExp(String.raw`:root\[data-theme="light"\] \{[^}]*--${role}: #[0-9a-f]{6};`, "s"), `light theme defines --${role}`);
+    assert.match(coreTokens, new RegExp(String.raw`:root\[data-theme="dark"\] \{[^}]*--${role}: #[0-9a-f]{6};`, "s"), `dark theme defines --${role}`);
+  }
+  assert.doesNotMatch(coreTokens, /--th-/);
+  assert.match(coreTokens, /--font-body: var\(--font-instrument-sans\)/);
+  assert.match(coreTokens, /--font-display: var\(--font-instrument-serif\)/);
   assert.match(styles, /::selection\s*\{[^}]*background: var\(--selection\)/s);
   assert.match(styles, /outline: 1px solid var\(--focus\)/);
   assert.match(styles, /\.home-grid\s*\{[^}]*padding: var\(--header-height\) var\(--page-gutter\) var\(--rail-height\)/s);
@@ -437,7 +421,10 @@ test("keeps identity copy in the content layer", async () => {
   assert.doesNotMatch(styles, /\.project-navigation a\s*\{[^}]*transform:/s);
   assert.match(layout, /import localFont from "next\/font\/local"/);
   assert.match(layout, /const instrumentSans = localFont/);
-  assert.match(layout, /path: "\.\.\/public\/fonts\/InstrumentSans-Regular\.woff2"/);
+  assert.match(layout, /path: "\.\/fonts\/InstrumentSans-Variable\.woff2"/);
+  assert.match(layout, /weight: "400 700"/);
+  assert.match(layout, /path: "\.\/fonts\/InstrumentSerif-Regular\.woff2"/);
+  assert.match(layout, /variable: "--font-instrument-serif"/);
   assert.match(layout, /variable: "--font-instrument-sans"/);
   assert.match(layout, /fallback: \["Arial", "Helvetica"\]/);
   assert.match(layout, /adjustFontFallback: "Arial"/);
@@ -446,8 +433,9 @@ test("keeps identity copy in the content layer", async () => {
   assert.match(layout, /instrumentSans\.variable/);
   assert.match(layout, /className=\{htmlClassName\}/);
   assert.match(layout, /withBasePath\("\/fonts\/portfolio-custom\.woff2"\)/);
-  assert.match(styles, /html\s*\{[^}]*font-family: var\(--font-instrument-sans\), Arial, Helvetica, sans-serif/s);
-  assert.match(styles, /html\.custom-font\s*\{[^}]*font-family: "Portfolio Custom", var\(--font-instrument-sans\)/s);
+  assert.match(styles, /html\s*\{[^}]*font-family: var\(--font-body\)/s);
+  assert.match(styles, /\.site-name\s*\{[^}]*font-family: var\(--font-display\)/s);
+  assert.match(styles, /html\.custom-font\s*\{[^}]*--font-body: "Portfolio Custom", var\(--font-instrument-sans\)/s);
   assert.doesNotMatch(styles, /font-family: "Instrument Sans";[\s\S]*?InstrumentSans-Regular\.woff2/s);
   assert.match(projectExperience, /function VideoControls/);
   assert.equal((projectExperience.match(/<VideoControls/g) ?? []).length, 1);
@@ -466,8 +454,10 @@ test("keeps identity copy in the content layer", async () => {
   assert.doesNotMatch(styles, /@mxpf\/write-placid-core\/article-layout\.css/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 
-  await access(new URL("../public/fonts/InstrumentSans-Regular.woff2", import.meta.url));
-  await access(new URL("../public/fonts/OFL.txt", import.meta.url));
+  await access(new URL("../app/fonts/InstrumentSans-Variable.woff2", import.meta.url));
+  await access(new URL("../app/fonts/InstrumentSerif-Regular.woff2", import.meta.url));
+  await access(new URL("../app/fonts/OFL-InstrumentSans.txt", import.meta.url));
+  await access(new URL("../app/fonts/OFL-InstrumentSerif.txt", import.meta.url));
   await assert.rejects(access(new URL("../public/fonts/UntitledSansWeb-Regular.woff2", import.meta.url)));
   await assert.rejects(access(new URL("SkeletonPreview.tsx", previewRoot)));
   await assert.rejects(access(new URL("preview.css", previewRoot)));
