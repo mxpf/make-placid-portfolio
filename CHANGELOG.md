@@ -1,5 +1,45 @@
 # Changelog
 
+## Unreleased
+
+### Security
+
+- Updated cross-spawn to 7.1.2 and minimatch to 11.0.12, both development dependencies, which clears the full dependency audit.
+
+### Type and colour
+
+- Replaced Instrument Sans Regular with the variable Instrument Sans (400–700) for text, and added Instrument Serif for the site name. Both are self-hosted through `next/font` from `app/fonts/` with their OFL licences.
+- Added `--font-body` and `--font-display` tokens, and an optional `fonts` block in `content/site.yml` for a hosted font kit. Family lists are validated at build time.
+- Replaced the Thinkinghaus palette with neutral light and dark values for thirteen named colour roles in `app/styles/tokens.css`.
+- Removed the private `@make-placid/core` workspace package; the tokens now live in the app.
+
+### Styles
+
+- Split `app/globals.css` into `tokens.css`, `base.css`, `layout.css`, one file per component and `motion.css`, without changing the rendered pages.
+- Added `app/styles/site.css`, loaded last, for a site's own overrides.
+
+### Media and motion
+
+- Added a Motion switch, stored per browser and applied before first paint. A device's reduced-motion setting always wins.
+- Replaced the hosted-video component with a player that loads nothing until a visitor presses play or a loop nears the screen, pauses when out of view or in a hidden tab, and links to the file if it fails to load.
+
+### Demo
+
+- Cut the demo from eight projects to three.
+- Replaced the music-video embed with *Sintel* by the Blender Foundation (CC BY 3.0).
+- Removed seven unused Unsplash photographs and their responsive copies.
+
+### Publishing
+
+- Renamed the Pages workflow to `pages.yml`. It now reads the base path and address from GitHub Pages, so a fork publishes without edits. `SITE_BASE_PATH` and `SITE_URL` repository variables override them.
+- Sorted the responsive-image manifest so it is identical on every platform.
+- Flattened Next.js segment-prefetch files after Windows builds, where they were written to nested folders the browser never requests.
+- Served `.txt` route payloads as `text/plain` in the local test server, which fixes full page reloads during client navigation.
+
+### Documentation
+
+- Rewrote the README and moved the reference into `docs/`: getting started, content, customizing and publishing. `TECHNICAL.md` is gone.
+
 ## 2.0.0-alpha.1 — Unreleased
 
 - Established `@make-placid/core` as the private workspace for shared design tokens.

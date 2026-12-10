@@ -165,7 +165,7 @@ test("ships reusable, accessible media interaction configuration", async () => {
     readFile(new URL("../lib/content.ts", import.meta.url), "utf8"),
     readStyles(),
     readFile(new URL("../app/styles/tokens.css", import.meta.url), "utf8"),
-    readFile(new URL("../TECHNICAL.md", import.meta.url), "utf8"),
+    readFile(new URL("../docs/content.md", import.meta.url), "utf8"),
   ]);
 
   assert.match(html, /role="region" aria-roledescription="carousel" aria-label="Selected detail views"/);
