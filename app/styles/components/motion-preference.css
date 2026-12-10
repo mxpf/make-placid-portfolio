@@ -1,0 +1,36 @@
+/* The Motion on/off control on the homepage and in project navigation. */
+
+.motion-preference-toggle {
+  display: block;
+  min-height: 44px;
+  margin-top: var(--spacing-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--quiet-ink);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.motion-preference-toggle:hover {
+  color: var(--ink);
+}
+
+.motion-preference-toggle:disabled {
+  cursor: default;
+}
+
+.motion-preference-toggle:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.project-navigation .motion-preference-toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0;
+}

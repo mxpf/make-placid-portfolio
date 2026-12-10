@@ -157,9 +157,10 @@ test("server-renders project, about, and not-found routes", async () => {
 });
 
 test("ships reusable, accessible media interaction configuration", async () => {
-  const [html, component, schema, contentLibrary, styles, tokens, readme] = await Promise.all([
+  const [html, component, videoPlayer, schema, contentLibrary, styles, tokens, readme] = await Promise.all([
     render("/projects/project-03").then((response) => response.text()),
     readFile(new URL("../components/ProjectExperience.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/VideoPlayer.tsx", import.meta.url), "utf8"),
     readFile(new URL("../lib/content-schema.ts", import.meta.url), "utf8"),
     readFile(new URL("../lib/content.ts", import.meta.url), "utf8"),
     readStyles(),
@@ -173,9 +174,13 @@ test("ships reusable, accessible media interaction configuration", async () => {
   assert.match(schema, /playbackRate: z\.number\(\)\.min\(0\.0625\)\.max\(16\)\.optional\(\)/);
   assert.match(schema, /mobileGalleryLabel: z\.string\(\)\.min\(1\)\.optional\(\)/);
   assert.match(contentLibrary, /playbackRate\?: number/);
-  assert.match(component, /event\.currentTarget\.playbackRate = media\.playbackRate \?\? 1/);
+  assert.match(videoPlayer, /event\.currentTarget\.playbackRate = media\.playbackRate \?\? 1/);
   assert.match(component, /media\.kind === "media-row"[\s\S]*?item\.kind === "image" && item\.detail === true/);
-  assert.match(component, /role=\{surfaceControlsPlayback \? "button" : undefined\}/);
+  assert.match(videoPlayer, /role=\{surfaceControlsPlayback \? "button" : undefined\}/);
+  assert.match(videoPlayer, /preload="none"/);
+  assert.match(videoPlayer, /useMotionPreference\(\)/);
+  assert.match(html, /<video[^>]*preload="none"/);
+  assert.doesNotMatch(html, /<video[^>]*\ssrc="https:\/\/interactive-examples/);
   assert.match(styles, /-webkit-tap-highlight-color: var\(--tap-highlight\)/);
   assert.match(styles, /\.mobile-swipe-gallery \.image-row-track\s*\{[^}]*width: auto;[^}]*margin-inline-end: calc\(-1 \* var\(--page-gutter\)\);[^}]*overflow-x: auto;/s);
   assert.match(styles, /\.autoplay-video video\[role="button"\]:focus-visible/);
@@ -304,7 +309,7 @@ test("keeps configured local media and responsive-image metadata valid", async (
 });
 
 test("keeps identity copy in the content layer", async () => {
-  const [page, projectPage, layout, chrome, transitionLink, scrollReveal, projectExperience, styles, coreTokens, siteConfig, contentLibrary, packageJson, gitignore, envExample, manifest, license, notices] = await Promise.all([
+  const [page, projectPage, layout, chrome, transitionLink, scrollReveal, projectExperience, videoPlayer, styles, coreTokens, siteConfig, contentLibrary, packageJson, gitignore, envExample, manifest, license, notices] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/projects/[slug]/page.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
@@ -312,6 +317,7 @@ test("keeps identity copy in the content layer", async () => {
     readFile(new URL("../components/TransitionLink.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/ScrollReveal.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/ProjectExperience.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../components/VideoPlayer.tsx", import.meta.url), "utf8"),
     readStyles(),
     readFile(new URL("../app/styles/tokens.css", import.meta.url), "utf8"),
     readFile(new URL("../content/site.yml", import.meta.url), "utf8"),
@@ -429,9 +435,11 @@ test("keeps identity copy in the content layer", async () => {
   assert.match(styles, /\.site-name\s*\{[^}]*font-family: var\(--font-display\)/s);
   assert.match(styles, /html\.custom-font\s*\{[^}]*--font-body: "Portfolio Custom", var\(--font-instrument-sans\)/s);
   assert.doesNotMatch(styles, /font-family: "Instrument Sans";[\s\S]*?InstrumentSans-Regular\.woff2/s);
-  assert.match(projectExperience, /function VideoControls/);
-  assert.equal((projectExperience.match(/<VideoControls/g) ?? []).length, 1);
-  assert.equal((projectExperience.match(/className="video-control-group"/g) ?? []).length, 1);
+  assert.match(videoPlayer, /function VideoControls/);
+  assert.equal((videoPlayer.match(/<VideoControls/g) ?? []).length, 1);
+  assert.equal((videoPlayer.match(/className="video-control-group"/g) ?? []).length, 1);
+  assert.match(layout, /id="motion-preference-bootstrap"/);
+  assert.match(styles, /html\[data-motion="off"\] \*/);
   assert.match(layout, /NEXT_PUBLIC_PORTFOLIO_CUSTOM_FONT/);
   assert.match(gitignore, /public\/fonts\/portfolio-custom\.woff2/);
   assert.match(gitignore, /\/tmp\//);

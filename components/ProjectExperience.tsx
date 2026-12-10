@@ -3,12 +3,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import type { Html5Media, ImageGridItem, ImageMedia, MediaRowMedia, Project, ProjectMedia, VideoMedia, YouTubeMedia } from "@/lib/content";
+import type { Html5Media, ImageGridItem, ImageMedia, MediaRowMedia, Project, ProjectMedia, YouTubeMedia } from "@/lib/content";
 import { columnImageSizes, detailImageSizes, galleryImageSizes, ResponsiveImage } from "@/components/ResponsiveImage";
 import { ImageDetailDialog } from "@/components/ImageDetailDialog";
 import { TransitionLink } from "@/components/TransitionLink";
 import { useProjectKeyboardNavigation } from "@/components/useProjectKeyboardNavigation";
-import { useAutoplayPermission } from "@/components/useAutoplayPermission";
+import { VideoPlayer } from "@/components/VideoPlayer";
+import { MotionPreferenceToggle } from "@/components/MotionPreference";
 import { withBasePath } from "@/lib/base-path";
 
 type ViewTransitionDocument = Document & {
@@ -64,178 +65,6 @@ function ImageVisual({
       aria-label={media.alt}
       style={ratioStyle(media.ratio)}
     />
-  );
-}
-
-function VideoControls({
-  title,
-  playing,
-  muted,
-  showAudioControls,
-  onTogglePlayback,
-  onToggleMuted,
-}: {
-  title: string;
-  playing: boolean;
-  muted: boolean;
-  showAudioControls: boolean;
-  onTogglePlayback: () => void;
-  onToggleMuted: () => void;
-}) {
-  return (
-    <div className="video-control-group">
-      <button
-        type="button"
-        className="video-autoplay-toggle"
-        aria-label={`${playing ? "Pause" : "Play"} ${title}`}
-        onClick={(event) => {
-          event.stopPropagation();
-          onTogglePlayback();
-        }}
-      >
-        <span className={playing ? "pause-icon" : "play-icon"} aria-hidden="true" />
-      </button>
-      {showAudioControls ? (
-        <button
-          type="button"
-          className="video-autoplay-toggle"
-          aria-label={`${muted ? "Unmute" : "Mute"} ${title}`}
-          onClick={(event) => {
-            event.stopPropagation();
-            onToggleMuted();
-          }}
-        >
-          <span className={muted ? "mute-icon" : "sound-icon"} aria-hidden="true" />
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-function HostedVideo({
-  media,
-  autoplayDefault = false,
-  inRow = false,
-}: {
-  media: VideoMedia;
-  autoplayDefault?: boolean;
-  inRow?: boolean;
-}) {
-  const [playing, setPlaying] = useState(false);
-  const [started, setStarted] = useState(false);
-  const [playbackIntent, setPlaybackIntent] = useState<"play" | "pause" | null>(null);
-  const shouldAutoplay = media.autoplay ?? autoplayDefault;
-  const [muted, setMuted] = useState(shouldAutoplay);
-  const autoplayAllowed = useAutoplayPermission(shouldAutoplay);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const usesNativeControls = !shouldAutoplay && media.controls === undefined;
-  const usesCustomControls = media.controls === true;
-  const surfaceControlsPlayback = !usesNativeControls && !usesCustomControls;
-  const showVideo = shouldAutoplay || inRow || started;
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    video.playbackRate = media.playbackRate ?? 1;
-    const shouldPlay = playbackIntent === "play"
-      || (playbackIntent === null && shouldAutoplay && autoplayAllowed);
-    if (shouldPlay) {
-      void video.play().catch(() => setPlaying(false));
-    } else if (playbackIntent === "pause" || shouldAutoplay) {
-      video.pause();
-    }
-  }, [autoplayAllowed, media.playbackRate, playbackIntent, shouldAutoplay, showVideo]);
-
-  const toggleVideoPlayback = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    setPlaybackIntent(video.paused ? "play" : "pause");
-  }, []);
-
-  const toggleMuted = useCallback(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const next = !video.muted;
-    video.muted = next;
-    setMuted(next);
-  }, []);
-
-  return (
-    <div
-      className={`${inRow ? "row-video " : ""}media-frame${shouldAutoplay ? " autoplay-video" : ""}${playing ? " is-playing" : ""}`}
-      style={ratioStyle(media.ratio)}
-    >
-      {showVideo ? (
-        <video
-          ref={videoRef}
-          src={withBasePath(media.src)}
-          poster={media.poster === "placeholder" ? undefined : withBasePath(media.poster)}
-          autoPlay={shouldAutoplay && autoplayAllowed}
-          controls={usesNativeControls}
-          muted={muted}
-          loop={shouldAutoplay}
-          playsInline
-          disablePictureInPicture
-          role={surfaceControlsPlayback ? "button" : undefined}
-          tabIndex={surfaceControlsPlayback ? 0 : undefined}
-          aria-label={surfaceControlsPlayback ? `${playing ? "Pause" : "Play"} ${media.title}` : media.title}
-          aria-pressed={surfaceControlsPlayback ? playing : undefined}
-          onClick={surfaceControlsPlayback ? toggleVideoPlayback : undefined}
-          onKeyDown={surfaceControlsPlayback ? (event) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
-            event.stopPropagation();
-            toggleVideoPlayback();
-          } : undefined}
-          onLoadedMetadata={(event) => {
-            event.currentTarget.playbackRate = media.playbackRate ?? 1;
-          }}
-          onPlay={() => {
-            setStarted(true);
-            setPlaying(true);
-          }}
-          onPause={() => setPlaying(false)}
-          onEnded={() => {
-            setPlaybackIntent("pause");
-            setPlaying(false);
-          }}
-          onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
-        />
-      ) : null}
-      {!shouldAutoplay && !started ? (
-        <button
-          type="button"
-          className="video-poster"
-          aria-label={`Play ${media.title}`}
-          onClick={() => {
-            setStarted(true);
-            setPlaybackIntent("play");
-          }}
-        >
-          {media.poster !== "placeholder" && (
-            <ResponsiveImage
-              src={media.poster}
-              alt=""
-              ariaHidden
-              sizes={columnImageSizes}
-            />
-          )}
-          <span className="play-triangle" aria-hidden="true" />
-        </button>
-      ) : null}
-      {(shouldAutoplay || started) && usesCustomControls ? (
-          <VideoControls
-            title={media.title}
-            playing={playing}
-            muted={muted}
-            showAudioControls={media.audioControls === true}
-            onTogglePlayback={toggleVideoPlayback}
-            onToggleMuted={toggleMuted}
-          />
-      ) : null}
-    </div>
   );
 }
 
@@ -426,7 +255,7 @@ function MediaRow({
             style={item.width && item.height ? { "--image-row-ratio": item.width / item.height } as CSSProperties : undefined}
           >
             {item.kind === "video" ? (
-              <HostedVideo
+              <VideoPlayer
                 media={{
                   ...item,
                   id: `${media.id}-${index}`,
@@ -554,7 +383,7 @@ function GalleryMedia({
   canOpenDetail: boolean;
   priority: boolean;
 }) {
-  if (media.kind === "video") return <HostedVideo media={media} />;
+  if (media.kind === "video") return <VideoPlayer media={media} />;
 
   if (media.kind === "youtube") return <YouTubeVideo media={media} />;
 
@@ -887,6 +716,7 @@ export function ProjectExperience({
                 Next — {nextProject.title}
               </TransitionLink>
             ) : <span />}
+            <MotionPreferenceToggle />
           </nav>
         ) : null}
       </div>

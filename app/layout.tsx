@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteChrome } from "@/components/SiteChrome";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { MotionPreferenceSync } from "@/components/MotionPreference";
+import { MOTION_PREFERENCE_BOOTSTRAP } from "@/lib/motion-preference.mjs";
 import { aboutReturnScript } from "@/lib/about-return";
 import { getSiteConfig } from "@/lib/content";
 import { absoluteSiteUrl, withBasePath } from "@/lib/base-path";
@@ -122,12 +124,14 @@ export default function RootLayout({
             __html: `try{const t=localStorage.getItem("make-placid-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}catch{}`,
           }}
         />
+        <script id="motion-preference-bootstrap" dangerouslySetInnerHTML={{ __html: MOTION_PREFERENCE_BOOTSTRAP }} />
         <script dangerouslySetInnerHTML={{ __html: aboutReturnScript }} />
         <SiteChrome
           name={site.name}
           aboutLabel={site.aboutLabel}
           closeLabel={site.closeLabel}
         />
+        <MotionPreferenceSync />
         <ScrollReveal />
         {children}
         <div className="bottom-rail" aria-hidden="true" />

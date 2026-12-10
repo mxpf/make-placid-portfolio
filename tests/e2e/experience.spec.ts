@@ -239,6 +239,37 @@ test("autoplay videos share keyboard playback and configured speed", async ({ pa
   }
 });
 
+test("the motion control turns automatic motion off and remembers it", async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: "no-preference" });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:4317/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
+  await page.getByRole("button", { name: "Motion off" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+  await expect(page.getByRole("button", { name: "Motion on" })).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+  await expect(page.getByRole("button", { name: "Motion on" })).toBeVisible();
+  await context.close();
+});
+
+test("device reduced motion disables the motion control", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+  await expect(page.locator(".motion-preference-toggle")).toBeDisabled();
+});
+
+test("hosted video downloads nothing until played and offers a link if it fails", async ({ page }) => {
+  await page.route("**/*.mp4", (route) => route.abort());
+  await page.goto("/projects/project-03/");
+  const video = page.locator('video[aria-label="Hosted motion study"]');
+  await expect(video).toHaveAttribute("preload", "none");
+  await expect(video).not.toHaveAttribute("src", /.+/);
+  await page.getByRole("button", { name: "Play Hosted motion study" }).click();
+  await expect(video).toHaveAttribute("src", /flower\.mp4$/);
+  await expect(page.getByRole("link", { name: "Open Hosted motion study" })).toBeVisible();
+});
+
 test("mixed-media row images honor detail opt-in", async ({ page }) => {
   await page.goto("/projects/project-03/");
   const trigger = page.getByRole("button", { name: "Open detail view: Elevated train crossing a steel bridge" });

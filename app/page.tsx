@@ -1,6 +1,7 @@
 import { getCuratedProjects, getSiteConfig } from "@/lib/content";
 import { TransitionLink } from "@/components/TransitionLink";
 import { columnImageSizes, ResponsiveImage } from "@/components/ResponsiveImage";
+import { MotionPreferenceToggle } from "@/components/MotionPreference";
 
 export function generateMetadata() {
   const site = getSiteConfig();
@@ -20,6 +21,7 @@ export default function Home() {
             {site.homepageIntro ? (
               <p dangerouslySetInnerHTML={{ __html: site.homepageIntroHtml }} />
             ) : null}
+            <MotionPreferenceToggle />
           </div>
         </section>
       ) : (

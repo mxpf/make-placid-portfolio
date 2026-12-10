@@ -121,3 +121,13 @@
 .youtube-frame {
   border: 0;
 }
+
+/* Shown when a video file fails to load. */
+.video-fallback {
+  position: absolute;
+  z-index: 3;
+  left: var(--spacing-2);
+  bottom: var(--spacing-2);
+  color: var(--ink);
+  text-decoration: underline;
+}

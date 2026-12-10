@@ -118,3 +118,22 @@ body.page-leaving main {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Motion turned off with the Motion control (data-motion is set before the
+ * first paint by the bootstrap script in app/layout.tsx). Device reduced
+ * motion also sets data-motion="off". */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  scroll-behavior: auto !important;
+  animation-delay: 0s !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion="off"].reveal-ready [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
