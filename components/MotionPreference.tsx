@@ -28,11 +28,11 @@ export function MotionPreferenceToggle() {
       className="motion-preference-toggle"
       type="button"
       disabled={reduced}
-      aria-label={reduced ? "Motion on unavailable: your device requests reduced motion" : undefined}
-      title={reduced ? "Automatic motion follows your device’s reduced-motion setting" : `Turn automatic motion ${enabled ? "off" : "on"}`}
+      aria-label={reduced ? "Motion stays off: your device requests reduced motion" : undefined}
+      title={reduced ? "Automatic motion follows your device’s reduced-motion setting" : undefined}
       onClick={() => motionPreferenceStore.setEnabled(!enabled)}
     >
-      Motion {enabled ? "off" : "on"}
+      {enabled ? "Turn motion off" : "Turn motion on"}
     </button>
   );
 }

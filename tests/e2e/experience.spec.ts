@@ -244,12 +244,12 @@ test("the motion control turns automatic motion off and remembers it", async ({ 
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4317/");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
-  await page.getByRole("button", { name: "Motion off" }).click();
+  await page.getByRole("button", { name: "Turn motion off" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
-  await expect(page.getByRole("button", { name: "Motion on" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Turn motion on" })).toBeVisible();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
-  await expect(page.getByRole("button", { name: "Motion on" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Turn motion on" })).toBeVisible();
   await context.close();
 });
 
