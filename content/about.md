@@ -1,4 +1,4 @@
-{{name}} is a minimalist portfolio system for designers, artists, photographers, architects, and creative practices. It gives image, motion, and editorial copy equal weight without adding unnecessary interface.
+{{name}} is a portfolio template for designers, artists, photographers, architects, and creative practices. It gives image, motion, and editorial copy equal weight without adding unnecessary interface.
 
 - {{location}}
 - [{{email}}](mailto:{{email}})

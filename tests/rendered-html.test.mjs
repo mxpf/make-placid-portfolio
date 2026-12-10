@@ -70,7 +70,7 @@ test("server-renders the portfolio home page", async () => {
   assert.match(html, />About &amp; contact<\/a>/);
   assert.equal((html.match(/href="\/projects\/project-\d{2}\/"/g) ?? []).length, 3);
   assert.match(html, /srcSet="\/images\/responsive\/unsplash\//);
-  assert.match(html, /id="home-intro-title">A minimal portfolio for thoughtful creative work\.<\/h1>/);
+  assert.match(html, /id="home-intro-title">A simple, fast portfolio you can fork and make your own\.<\/h1>/);
   assert.match(html, /responsive media, and <a href="https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports" rel="noreferrer">static deployment<\/a>\./);
   assert.match(html, /class="home-project home-project--lead"/);
   assert.doesNotMatch(html, /class="home-project[^"]*"[^>]*data-reveal/);
@@ -149,7 +149,7 @@ test("server-renders project, about, and not-found routes", async () => {
   assert.doesNotMatch(projectHtml, /youtube-nocookie\.com\/embed/);
   assert.doesNotMatch(projectHtml, /M7lc1UVf-VE|Google Developers/);
   assert.match(aboutHtml, /<button id="site-about-close" class="site-link" type="button">Close<\/button>/);
-  assert.match(aboutHtml, /minimalist portfolio system for designers, artists, photographers, architects, and creative practices/);
+  assert.match(aboutHtml, /portfolio template for designers, artists, photographers, architects, and creative practices/);
   assert.match(aboutHtml, /<span class="hanging-quote">“<\/span>/);
   assert.match(aboutHtml, /<h1 class="visually-hidden">About &amp; contact<\/h1>/);
   assert.match(notFoundHtml, /404 — Page not found\./);

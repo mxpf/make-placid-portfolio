@@ -1,6 +1,6 @@
 name: "Make Placid"
-description: "An elegant, minimalist portfolio template for creative practices."
-homepageTitle: "A minimal portfolio for thoughtful creative work."
+description: "A portfolio template for designers, studios, and other creative people."
+homepageTitle: "A simple, fast portfolio you can fork and make your own."
 homepageIntro: "Make Placid pairs a quiet editorial system with flexible case studies, responsive media, and [static deployment](https://nextjs.org/docs/app/guides/static-exports)."
 url: "https://maxpfennig.haus/make-placid-portfolio"
 language: "en"
@@ -16,7 +16,7 @@ closeLabel: "Close"
 projectsLabel: "Selected projects"
 showProjectLabels: true
 socialImage: "/og.png"
-socialImageAlt: "Make Placid — an elegant minimalist portfolio template"
+socialImageAlt: "Make Placid, a portfolio template for creative people"
 favicon: "/favicon.png"
 appleTouchIcon: "/apple-touch-icon.png"
 # Optional: use your own fonts. See docs/customizing.md.
