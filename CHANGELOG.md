@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 — 2026-12-10
+
+Make Placid 2 is a template you can fork and publish without editing the build. It uses free, openly licensed fonts, keeps its colours in one file, and ships with a three-project demo.
 
 ### Security
 
@@ -20,13 +22,14 @@
 
 ### Media and motion
 
-- Added a Motion switch, stored per browser and applied before first paint. A device's reduced-motion setting always wins.
+- Added a Motion switch, stored per browser and applied before first paint. A device's reduced-motion setting always wins. Its label says what pressing it does: "Turn motion off" or "Turn motion on".
 - Replaced the hosted-video component with a player that loads nothing until a visitor presses play or a loop nears the screen, pauses when out of view or in a hidden tab, and links to the file if it fails to load.
 
 ### Demo
 
 - Cut the demo from eight projects to three.
 - Replaced the music-video embed with *Sintel* by the Blender Foundation (CC BY 3.0).
+- Rewrote the demo copy in plainer words.
 - Removed seven unused Unsplash photographs and their responsive copies.
 
 ### Publishing
@@ -36,13 +39,16 @@
 - Flattened Next.js segment-prefetch files after Windows builds, where they were written to nested folders the browser never requests.
 - Served `.txt` route payloads as `text/plain` in the local test server, which fixes full page reloads during client navigation.
 
+### Fixes
+
+- Kept hanging opening quote marks visible in the scrolling project summary, which had clipped them.
+
 ### Documentation
 
 - Rewrote the README and moved the reference into `docs/`: getting started, content, customizing and publishing. `TECHNICAL.md` is gone.
 
-## 2.0.0-alpha.1 — Unreleased
+### Also in 2.0.0 (first prepared as 2.0.0-alpha.1, never released)
 
-- Established `@make-placid/core` as the private workspace for shared design tokens.
 - Added strict content validation with actionable project and field errors.
 - Hardened image-detail focus handling and project keyboard navigation.
 - Removed scroll-dependent project-media opacity and reduced homepage preload competition.
@@ -51,8 +57,7 @@
 - Sanitized rendered Markdown and made content schemas reject unknown or malformed authoring fields.
 - Added mobile image detail with visible navigation, position announcements, and WCAG-targeted browser coverage.
 - Added pull-request quality checks and stricter static-export asset and fragment verification.
-- Added a persistent, grid-aligned light/dark palette toggle using Thinkinghaus Light as the default.
-- Softened the palette toggle with borderless Thinkinghaus neutral roles and a one-pixel-taller track.
+- Added a persistent light/dark palette toggle.
 - Corrected client navigation so project-subpath deployments apply the base path exactly once.
 
 ## 1.0.0 — 2026-08-14

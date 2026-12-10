@@ -225,7 +225,7 @@ test("ships a verified and maintainable publication path", async () => {
     readFile(new URL("../components/useProjectKeyboardNavigation.ts", import.meta.url), "utf8"),
   ]);
 
-  assert.match(packageJson, /"version": "2\.0\.0-alpha\.1"/);
+  assert.match(packageJson, /"version": "2\.0\.0"/);
   assert.match(packageJson, /"verify:export": "node scripts\/verify-static-export\.mjs"/);
   assert.match(packageJson, /"audit:production"/);
   assert.match(config, /NEXT_PUBLIC_BASE_PATH/);
