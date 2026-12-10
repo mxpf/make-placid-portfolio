@@ -1,0 +1,45 @@
+/* Evidence list (role, period, mandate, scale, outcome) under the project title. */
+
+.project-summary-lead:has(+ .project-evidence) {
+  padding-bottom: var(--spacing-2);
+}
+
+.project-evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-2);
+  margin: 0 0 var(--project-evidence-body-gap);
+  padding-top: var(--spacing-1);
+  border-top: 1px solid var(--divider);
+}
+
+.project-evidence-item {
+  min-width: 0;
+}
+
+.project-evidence dt {
+  margin: 0;
+  color: var(--quiet-ink);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+.project-evidence dd {
+  margin: 0;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .project-evidence {
+    order: 3;
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-evidence {
+    order: 3;
+    margin: 0;
+  }
+}

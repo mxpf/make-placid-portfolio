@@ -1,0 +1,42 @@
+/* Light and dark theme switch in the header. */
+
+.theme-toggle {
+  display: flex;
+  width: 44px;
+  height: 24px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+
+.theme-toggle-track {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: calc(0.72em + 1px);
+  min-height: 14px;
+  margin-top: 0.28em;
+  border-radius: 999px;
+  background: var(--toggle-track);
+  transition: background 180ms ease;
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(0.72em - 5px);
+  min-width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--toggle-thumb);
+  transition: translate 180ms ease, background 180ms ease;
+}
+
+:root[data-theme="dark"] .theme-toggle-thumb {
+  translate: calc(30px - 0.72em - 1px) 0;
+}
+
+.theme-toggle:hover .theme-toggle-track {
+  background: color-mix(in srgb, var(--toggle-track) 76%, var(--toggle-thumb));
+}

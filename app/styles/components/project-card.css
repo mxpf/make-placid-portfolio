@@ -1,0 +1,99 @@
+/* Homepage project cards and thumbnail rollovers. */
+
+.home-project {
+  display: block;
+  min-width: 0;
+}
+
+.home-project--wide {
+  grid-column: 1 / -1;
+}
+
+.home-project-media {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--thumbnail-ratio);
+  overflow: hidden;
+  border-radius: var(--thumbnail-radius);
+  background: color-mix(in srgb, var(--dark) 8%, var(--light));
+}
+
+.home-project-media img,
+.home-project-media .placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-project-media img {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    filter 480ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease;
+}
+
+.home-project-label {
+  display: block;
+  margin: var(--spacing-1) 0;
+  text-wrap: balance;
+}
+
+.home-project-name,
+.home-project-subtitle {
+  display: block;
+}
+
+.home-project-subtitle {
+  margin-top: var(--title-subhead-gap);
+  color: var(--quiet-ink);
+  font-size: var(--subhead-size);
+  line-height: var(--subhead-line-height);
+  transition: color 360ms ease;
+}
+
+.home-project-image--rollover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-project:hover .home-project-media img,
+  .home-project:focus-visible .home-project-media img {
+    filter: none;
+    opacity: var(--homepage-thumbnail-hover-opacity);
+    transform: scale(1.025);
+    transition-duration: 240ms, 360ms, 240ms;
+  }
+
+  .home-project--has-rollover:hover .home-project-media .home-project-image--base,
+  .home-project--has-rollover:focus-visible .home-project-media .home-project-image--base {
+    opacity: 0;
+  }
+
+  .home-project--has-rollover:hover .home-project-media .home-project-image--rollover,
+  .home-project--has-rollover:focus-visible .home-project-media .home-project-image--rollover {
+    filter: none;
+    opacity: var(--homepage-thumbnail-hover-opacity);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .home-project img,
+  .home-project.color-media img,
+  .home-project-media img {
+    filter: none;
+    opacity: 1;
+  }
+
+  .home-project--has-rollover .home-project-media .home-project-image--base {
+    opacity: 0;
+  }
+
+  .home-project--has-rollover .home-project-media .home-project-image--rollover {
+    opacity: 1;
+  }
+}

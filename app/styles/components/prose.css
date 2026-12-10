@@ -1,0 +1,181 @@
+/* Project summary and About copy: headings, lists, quotes and links. */
+
+.project-summary p,
+.project-summary h1,
+.project-summary h2,
+.project-summary ul,
+.project-summary blockquote,
+.about-copy p,
+.about-copy h1,
+.about-copy h2,
+.about-copy ul,
+.about-copy blockquote {
+  margin: 0 0 var(--spacing-2);
+}
+
+.project-summary h1,
+.project-summary h2,
+.about-copy h1,
+.about-copy h2 {
+  color: var(--dark);
+  font: inherit;
+  font-weight: 400;
+}
+
+.project-summary-body,
+.about-copy {
+  color: var(--body-ink);
+}
+
+.project-summary h2,
+.about-copy h2 {
+  margin-top: var(--spacing-3);
+}
+
+.project-summary-lead > h1 {
+  margin-bottom: var(--title-subhead-gap);
+}
+
+.project-summary-lead > p {
+  margin-bottom: 0;
+  color: var(--quiet-ink);
+  font-size: var(--subhead-size);
+  line-height: var(--subhead-line-height);
+}
+
+.project-summary-lead > :last-child,
+.project-summary-body > :last-child,
+.about-copy > :last-child {
+  margin-bottom: 0;
+}
+
+.project-summary ul,
+.about-copy ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.project-summary li > :is(ul, ol),
+.about-copy li > :is(ul, ol) {
+  margin-top: var(--nested-list-parent-gap);
+  margin-bottom: 0;
+}
+
+.project-summary li > p:has(+ :is(ul, ol)),
+.about-copy li > p:has(+ :is(ul, ol)) {
+  margin-bottom: var(--nested-list-parent-gap);
+}
+
+.project-summary li > p + :is(ul, ol),
+.about-copy li > p + :is(ul, ol) {
+  margin-top: 0;
+}
+
+.project-summary li > :is(ul, ol) > li + li,
+.about-copy li > :is(ul, ol) > li + li {
+  margin-top: var(--nested-list-sibling-gap);
+}
+
+.project-summary li:has(> :is(ul, ol)) + li,
+.about-copy li:has(> :is(ul, ol)) + li {
+  margin-top: var(--nested-list-following-gap);
+}
+
+.project-summary li::before,
+.about-copy li::before {
+  display: inline-block;
+  width: 0.65em;
+  margin-left: -0.65em;
+  content: "•";
+}
+
+.project-summary blockquote,
+.about-copy blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  hanging-punctuation: first;
+}
+
+.project-summary a,
+.project-summary a:visited,
+.about-copy a,
+.about-copy a:visited,
+.media-caption a,
+.media-caption a:visited,
+.home-intro a,
+.home-intro a:visited {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  transition: color 180ms ease;
+}
+
+.project-summary a:hover,
+.about-copy a:hover,
+.media-caption a:hover,
+.home-intro a:hover {
+  color: var(--link-hover);
+}
+
+.project-summary a:focus-visible,
+.about-copy a:focus-visible,
+.media-caption a:focus-visible,
+.home-intro a:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.hanging-quote {
+  display: inline-block;
+  margin-left: -0.43em;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .project-summary-lead {
+    order: 1;
+    margin-bottom: 0;
+    text-wrap: pretty;
+  }
+
+  .project-summary-body {
+    order: 4;
+    margin-bottom: 0;
+    text-wrap: pretty;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-summary-lead {
+    order: 1;
+    margin-bottom: 0;
+    text-wrap: pretty;
+  }
+
+  .project-summary-body {
+    order: 4;
+    margin-bottom: 0;
+    text-wrap: pretty;
+  }
+
+  .project-summary ul,
+  .about-copy ul {
+    padding-left: 0;
+  }
+
+  .project-summary li::before,
+  .about-copy li::before {
+    width: 0.65em;
+    margin-left: 0;
+  }
+
+  .project-summary blockquote,
+  .about-copy blockquote {
+    hanging-punctuation: none;
+  }
+
+  .hanging-quote {
+    margin-left: 0;
+  }
+}

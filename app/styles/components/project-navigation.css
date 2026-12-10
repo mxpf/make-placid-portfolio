@@ -1,0 +1,26 @@
+/* Previous and next links at the end of a project. */
+
+.project-navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--column-gap);
+}
+
+.project-navigation a {
+  width: fit-content;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.project-navigation a:hover {
+  color: var(--link-hover);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.project-navigation a:last-child {
+  justify-self: end;
+  text-align: right;
+}

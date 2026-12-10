@@ -1,0 +1,35 @@
+/* Design tokens: colour roles come from the core package; sizes, spacing and timing live here. */
+@import "../../packages/core/tokens.css";
+
+:root {
+  --page-gutter: 24px;
+  --column-gap: 24px;
+  --project-gap: 24px;
+  --thumbnail-ratio: 1.618 / 1;
+  --thumbnail-radius: 2px;
+  --homepage-project-start: calc(54dvh - var(--header-height));
+  --homepage-mobile-project-start-offset: clamp(120px, 21svh, 192px);
+  --homepage-thumbnail-hover-opacity: 1;
+  --reveal-distance: 4px;
+  --reveal-opacity-duration: 180ms;
+  --reveal-movement-duration: 180ms;
+  --reveal-stagger: 20ms;
+  --homepage-lead-reveal-distance: 12vh;
+  --homepage-lead-opacity-rest: 1;
+  --homepage-lead-reveal-delay: 120ms;
+  --homepage-lead-reveal-easing: cubic-bezier(0.45, 0, 0.2, 1);
+  --homepage-lead-reveal-opacity-duration: 480ms;
+  --homepage-lead-reveal-movement-duration: 650ms;
+  --subhead-size: 14px;
+  --subhead-line-height: 24px;
+  --title-subhead-gap: 0;
+  --project-evidence-body-gap: 48px;
+  --nested-list-parent-gap: 4px;
+  --nested-list-sibling-gap: 6px;
+  --nested-list-following-gap: 18px;
+  --spacing-1: 12px;
+  --spacing-2: 24px;
+  --spacing-3: 36px;
+  --header-height: 84px;
+  --rail-height: 24px;
+}

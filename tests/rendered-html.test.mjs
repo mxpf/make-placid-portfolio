@@ -37,6 +37,15 @@ async function collectFiles(directory, extension) {
   return files;
 }
 
+// The stylesheet is split across app/styles/; tests read it in cascade order.
+async function readStyles(file = new URL("../app/globals.css", import.meta.url)) {
+  const css = await readFile(file, "utf8");
+  const parts = await Promise.all([...css.matchAll(/@import "(\.[^"]+)";/g)].map(([statement, target]) =>
+    readStyles(new URL(target, file)).then((inlined) => [statement, inlined]),
+  ));
+  return parts.reduce((result, [statement, inlined]) => result.replace(statement, inlined), css);
+}
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
@@ -164,7 +173,7 @@ test("ships reusable, accessible media interaction configuration", async () => {
     readFile(new URL("../components/ProjectExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../lib/content-schema.ts", import.meta.url), "utf8"),
     readFile(new URL("../lib/content.ts", import.meta.url), "utf8"),
-    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+    readStyles(),
     readFile(new URL("../packages/core/tokens.css", import.meta.url), "utf8"),
     readFile(new URL("../README.md", import.meta.url), "utf8"),
   ]);
@@ -326,7 +335,7 @@ test("keeps identity copy in the content layer", async () => {
     readFile(new URL("../components/TransitionLink.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/ScrollReveal.tsx", import.meta.url), "utf8"),
     readFile(new URL("../components/ProjectExperience.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+    readStyles(),
     readFile(new URL("../packages/core/tokens.css", import.meta.url), "utf8"),
     readFile(new URL("../content/site.yml", import.meta.url), "utf8"),
     readFile(new URL("../lib/content.ts", import.meta.url), "utf8"),
