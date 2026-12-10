@@ -11,6 +11,9 @@ const contentTypes = {
   ".json": "application/json; charset=utf-8",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  // Next treats a static-export route payload as valid only when it arrives as
+  // text/plain, as GitHub Pages serves it. Anything else forces a full page load.
+  ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
 };
