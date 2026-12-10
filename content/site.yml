@@ -1,7 +1,7 @@
 name: "Make Placid"
 description: "A portfolio template for designers, studios, and other creative people."
 homepageTitle: "A simple, fast portfolio you can fork and make your own."
-homepageIntro: "Make Placid pairs a quiet editorial system with flexible case studies, responsive media, and [static deployment](https://nextjs.org/docs/app/guides/static-exports)."
+homepageIntro: "Write your projects in plain text files, add your images, and publish a [static site](https://nextjs.org/docs/app/guides/static-exports) on GitHub Pages or any web host."
 url: "https://maxpfennig.haus/make-placid-portfolio"
 language: "en"
 locale: "en_US"

@@ -71,7 +71,7 @@ test("server-renders the portfolio home page", async () => {
   assert.equal((html.match(/href="\/projects\/project-\d{2}\/"/g) ?? []).length, 3);
   assert.match(html, /srcSet="\/images\/responsive\/unsplash\//);
   assert.match(html, /id="home-intro-title">A simple, fast portfolio you can fork and make your own\.<\/h1>/);
-  assert.match(html, /responsive media, and <a href="https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports" rel="noreferrer">static deployment<\/a>\./);
+  assert.match(html, /add your images, and publish a <a href="https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports" rel="noreferrer">static site<\/a> on GitHub Pages or any web host\./);
   assert.match(html, /class="home-project home-project--lead"/);
   assert.doesNotMatch(html, /class="home-project[^"]*"[^>]*data-reveal/);
   assert.equal((html.match(/class="home-project-label"/g) ?? []).length, 3);
@@ -337,7 +337,7 @@ test("keeps identity copy in the content layer", async () => {
   assert.match(siteConfig, /name: "Make Placid"/);
   assert.match(siteConfig, /homepageTitle:/);
   assert.match(siteConfig, /homepageIntro:/);
-  assert.match(siteConfig, /\[static deployment\]\(https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports\)/);
+  assert.match(siteConfig, /\[static site\]\(https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports\)/);
   assert.match(siteConfig, /showProjectLabels: true/);
   assert.match(siteConfig, /socialImageAlt:/);
   assert.doesNotMatch(`${page}${layout}${chrome}`, /Make Placid/);
