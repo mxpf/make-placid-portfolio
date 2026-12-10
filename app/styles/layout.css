@@ -95,10 +95,15 @@
 }
 
 .project-summary {
+  /* The summary scrolls, so it clips anything outside its box. Room on the
+   * left keeps hanging punctuation (an opening quote mark) visible. */
+  --hang-room: 0.5em;
   position: fixed;
   bottom: 0;
-  width: calc((100vw - (2 * var(--page-gutter)) - var(--column-gap)) * 0.38);
+  width: calc((100vw - (2 * var(--page-gutter)) - var(--column-gap)) * 0.38 + var(--hang-room));
   max-height: calc(100dvh - var(--header-height));
+  margin-left: calc(-1 * var(--hang-room));
+  padding-left: var(--hang-room);
   padding-bottom: var(--spacing-2);
   overflow: auto;
   scrollbar-width: thin;
