@@ -1,4 +1,13 @@
-name: Publish Make Placid demo
+name: Publish to GitHub Pages
+
+# Builds the site and publishes it with GitHub Pages on every push to main.
+# It works unchanged in a fork: turn on Pages with "GitHub Actions" as the
+# source (Settings > Pages) and the next push publishes the site.
+#
+# The base path and site URL come from Pages itself, so the same workflow
+# serves user.github.io/repository, user.github.io and a custom domain. Set
+# the repository variables SITE_BASE_PATH or SITE_URL only to override them.
+# A custom domain is set in Settings > Pages; no CNAME file is needed.
 
 on:
   push:
@@ -11,14 +20,14 @@ permissions:
   id-token: write
 
 concurrency:
-  group: make-placid-pages
+  group: pages
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the template
+      - name: Check out the site
         uses: actions/checkout@v7
 
       - name: Use Node.js
@@ -27,13 +36,17 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Read the GitHub Pages address
+        id: pages
+        uses: actions/configure-pages@v6
+
       - name: Install dependencies
         run: npm ci
 
       - name: Audit production dependencies
         run: npm run audit:production
 
-      - name: Verify the template at the domain root
+      - name: Verify the site at the domain root
         run: npm test
 
       - name: Install the browser used by experience tests
@@ -42,16 +55,14 @@ jobs:
       - name: Verify interactions and accessibility
         run: npm run test:e2e
 
-      - name: Build the project-site demo
+      - name: Build for the Pages address
         env:
-          NEXT_PUBLIC_BASE_PATH: /make-placid-portfolio
-          NEXT_PUBLIC_SITE_URL: https://maxpfennig.haus/make-placid-portfolio
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.SITE_BASE_PATH || steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url }}
         run: |
+          echo "Base path: '${NEXT_PUBLIC_BASE_PATH}'  Site URL: '${NEXT_PUBLIC_SITE_URL}'"
           npm run build
           npm run verify:export
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
 
       - name: Upload the static export
         uses: actions/upload-pages-artifact@v5

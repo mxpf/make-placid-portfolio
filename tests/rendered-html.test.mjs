@@ -210,7 +210,7 @@ test("ships a verified and maintainable publication path", async () => {
     readFile(new URL("../lib/base-path.ts", import.meta.url), "utf8"),
     readFile(new URL("../scripts/verify-static-export.mjs", import.meta.url), "utf8"),
     readFile(new URL("../scripts/prune-responsive-source-images.mjs", import.meta.url), "utf8"),
-    readFile(new URL("../.github/workflows/publish-demo.yml", import.meta.url), "utf8"),
+    readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8"),
     readFile(new URL("../.github/workflows/dependency-audit.yml", import.meta.url), "utf8"),
     readFile(new URL("../.github/workflows/quality.yml", import.meta.url), "utf8"),
     readFile(new URL("../lib/content-schema.ts", import.meta.url), "utf8"),
@@ -233,7 +233,10 @@ test("ships a verified and maintainable publication path", async () => {
   assert.match(publishWorkflow, /actions\/configure-pages@v6/);
   assert.match(publishWorkflow, /actions\/upload-pages-artifact@v5/);
   assert.match(publishWorkflow, /actions\/deploy-pages@v5/);
-  assert.match(publishWorkflow, /NEXT_PUBLIC_BASE_PATH: \/make-placid-portfolio/);
+  // Forks publish to their own Pages address without editing the workflow.
+  assert.match(publishWorkflow, /NEXT_PUBLIC_BASE_PATH: \$\{\{ vars\.SITE_BASE_PATH \|\| steps\.pages\.outputs\.base_path \}\}/);
+  assert.match(publishWorkflow, /NEXT_PUBLIC_SITE_URL: \$\{\{ vars\.SITE_URL \|\| steps\.pages\.outputs\.base_url \}\}/);
+  assert.doesNotMatch(publishWorkflow, /maxpfennig\.haus|make-placid-portfolio/);
   assert.match(auditWorkflow, /schedule:/);
   assert.doesNotMatch(auditWorkflow, /continue-on-error/);
   assert.match(qualityWorkflow, /pull_request:/);
