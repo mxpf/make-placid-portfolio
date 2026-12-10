@@ -110,16 +110,16 @@ test("image detail traps focus, exposes navigation, and restores its trigger", a
 });
 
 test("visible project navigation changes routes", async ({ page }) => {
-  await page.goto("/projects/project-03/");
+  await page.goto("/projects/project-02/");
   await page.getByRole("link", { name: /Next —/ }).click();
-  await expect(page).toHaveURL(/\/projects\/project-04\/?$/);
-  await page.getByRole("link", { name: /Previous —/ }).click();
   await expect(page).toHaveURL(/\/projects\/project-03\/?$/);
+  await page.getByRole("link", { name: /Previous —/ }).click();
+  await expect(page).toHaveURL(/\/projects\/project-02\/?$/);
 });
 
 test("About closes back to the previous homepage position", async ({ page }) => {
   await page.goto("/");
-  await page.evaluate(() => window.scrollTo(0, Math.min(document.body.scrollHeight, 900)));
+  await page.evaluate(() => window.scrollTo(0, Math.min(900, Math.floor((document.documentElement.scrollHeight - window.innerHeight) / 2))));
   const before = await page.evaluate(() => window.scrollY);
   await page.getByRole("link", { name: "About & contact" }).click();
   await expect(page).toHaveURL(/\/about\/$/);
@@ -133,7 +133,8 @@ test("About remembers the position before app scripts load", async ({ page }) =>
   await page.route("**/_next/static/**/*.js", (route) => loadScripts ? route.continue() : route.abort());
   await page.goto("/");
   const before = await page.evaluate(() => {
-    window.scrollTo(0, 900);
+    // Stay clear of the bottom edge, where late layout changes would clamp the position.
+    window.scrollTo(0, Math.min(900, Math.floor((document.documentElement.scrollHeight - window.innerHeight) / 2)));
     return window.scrollY;
   });
   expect(before).toBeGreaterThan(0);
@@ -151,7 +152,8 @@ test("About can close before its own app scripts load", async ({ page }) => {
   await page.route("**/_next/static/**/*.js", (route) => loadScripts ? route.continue() : route.abort());
   await page.goto("/");
   const before = await page.evaluate(() => {
-    window.scrollTo(0, 900);
+    // Stay clear of the bottom edge, where late layout changes would clamp the position.
+    window.scrollTo(0, Math.min(900, Math.floor((document.documentElement.scrollHeight - window.innerHeight) / 2)));
     return window.scrollY;
   });
   expect(before).toBeGreaterThan(0);
@@ -168,7 +170,8 @@ test("About can close before its own app scripts load", async ({ page }) => {
 test("About restores the position when the return page grows", async ({ page }) => {
   await page.goto("/");
   const before = await page.evaluate(() => {
-    window.scrollTo(0, 900);
+    // Stay clear of the bottom edge, where late layout changes would clamp the position.
+    window.scrollTo(0, Math.min(900, Math.floor((document.documentElement.scrollHeight - window.innerHeight) / 2)));
     return window.scrollY;
   });
   expect(before).toBeGreaterThan(0);
@@ -195,7 +198,7 @@ test("About restores the position when the return page grows", async ({ page }) 
 test("video embeds load only after an explicit action", async ({ page }) => {
   await page.goto("/projects/project-03/");
   await expect(page.locator("iframe.youtube-frame")).toHaveCount(0);
-  await page.getByRole("button", { name: /Play I Am Easy To Find/ }).click();
+  await page.getByRole("button", { name: /Play Sintel/ }).click();
   await expect(page.locator("iframe.youtube-frame")).toHaveAttribute("src", /youtube-nocookie\.com/);
   await expect(page.locator("iframe.youtube-frame")).toHaveAttribute("src", /autoplay=1/);
 });
@@ -222,7 +225,6 @@ test("autoplay videos share keyboard playback and configured speed", async ({ pa
 
   for (const [path, title, playbackRate] of [
     ["/projects/project-03/", "Mixed row motion study", 0.75],
-    ["/projects/project-08/", "Direct-link motion preview", 0.5],
   ] as const) {
     await page.goto(path);
     const video = page.locator(`video[role="button"][aria-label$="${title}"]`);

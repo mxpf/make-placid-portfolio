@@ -135,9 +135,14 @@ await Promise.all(
     .filter((filePath) => !expectedOutputs.has(filePath))
     .map((filePath) => rm(filePath, { force: true })),
 );
+// Sort by code point so the manifest is identical whatever order the file
+// system lists directories in (NTFS and APFS ignore case, ext4 does not).
+const sortedManifest = Object.fromEntries(
+  Object.keys(manifest).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)).map((key) => [key, manifest[key]]),
+);
 await writeFile(
   manifestPath,
-  `${JSON.stringify(manifest, null, 2)}\n`,
+  `${JSON.stringify(sortedManifest, null, 2)}\n`,
 );
 
 console.log(

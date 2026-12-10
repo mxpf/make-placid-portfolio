@@ -30,6 +30,6 @@ The video is loaded remotely and is not included in this repository.
 
 ## YouTube demonstration embed
 
-The demonstration embeds “I Am Easy To Find,” written and directed by Mike Mills for The National, through YouTube's privacy-enhanced player. The video is not copied or redistributed by this repository. Its availability and use remain subject to the video owner's rights and YouTube's embed terms.
+The demonstration embeds *Sintel* (2010), an open movie by the Blender Foundation (https://durian.blender.org), through YouTube's privacy-enhanced player. *Sintel* is licensed under Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/); the caption on the demo page credits it. The video is not copied into this repository.
 
-https://www.youtube.com/watch?v=ifElv18k2O8
+https://www.youtube.com/watch?v=eRsGyueVLvQ

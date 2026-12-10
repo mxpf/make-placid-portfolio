@@ -68,15 +68,14 @@ test("server-renders the portfolio home page", async () => {
   assert.match(html, /<title>Make Placid<\/title>/i);
   assert.match(html, />Make Placid<\/a>/);
   assert.match(html, />About &amp; contact<\/a>/);
-  assert.equal((html.match(/href="\/projects\/project-\d{2}\/"/g) ?? []).length, 7);
-  assert.doesNotMatch(html, /href="\/projects\/project-08\/"/);
+  assert.equal((html.match(/href="\/projects\/project-\d{2}\/"/g) ?? []).length, 3);
   assert.match(html, /srcSet="\/images\/responsive\/unsplash\//);
   assert.match(html, /id="home-intro-title">A minimal portfolio for thoughtful creative work\.<\/h1>/);
   assert.match(html, /responsive media, and <a href="https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports" rel="noreferrer">static deployment<\/a>\./);
   assert.match(html, /class="home-project home-project--lead"/);
   assert.doesNotMatch(html, /class="home-project[^"]*"[^>]*data-reveal/);
-  assert.equal((html.match(/class="home-project-label"/g) ?? []).length, 7);
-  assert.equal((html.match(/class="home-project-subtitle"/g) ?? []).length, 7);
+  assert.equal((html.match(/class="home-project-label"/g) ?? []).length, 3);
+  assert.equal((html.match(/class="home-project-subtitle"/g) ?? []).length, 3);
   assert.equal((html.match(/class="home-project-image home-project-image--rollover"/g) ?? []).length, 1);
   assert.match(html, /rel="icon"/);
   const rootClasses = html.match(/<html lang="en" class="([^"]+)" data-theme="light">/)?.[1].split(/\s+/);
@@ -96,34 +95,28 @@ test("server-renders the portfolio home page", async () => {
 });
 
 test("server-renders project, about, and not-found routes", async () => {
-  const [projectResponse, fallbackSocialResponse, lastCuratedResponse, directOnlyResponse, aboutResponse, notFoundResponse] = await Promise.all([
+  const [projectResponse, fallbackSocialResponse, aboutResponse, notFoundResponse] = await Promise.all([
     render("/projects/project-03"),
     render("/projects/project-02"),
-    render("/projects/project-07"),
-    render("/projects/project-08"),
     render("/about"),
     render("/404.html"),
   ]);
 
   assert.equal(projectResponse.status, 200);
   assert.equal(fallbackSocialResponse.status, 200);
-  assert.equal(lastCuratedResponse.status, 200);
-  assert.equal(directOnlyResponse.status, 200);
   assert.equal(aboutResponse.status, 200);
   assert.equal(notFoundResponse.status, 200);
 
-  const [projectHtml, fallbackSocialHtml, lastCuratedHtml, directOnlyHtml, aboutHtml, notFoundHtml] = await Promise.all([
+  const [projectHtml, fallbackSocialHtml, aboutHtml, notFoundHtml] = await Promise.all([
     projectResponse.text(),
     fallbackSocialResponse.text(),
-    lastCuratedResponse.text(),
-    directOnlyResponse.text(),
     aboutResponse.text(),
     notFoundResponse.text(),
   ]);
 
   assert.match(projectHtml, /Project 03 — Complete Case Study/);
   assert.match(projectHtml, /class="video-poster"/);
-  assert.match(projectHtml, /ifElv18k2O8/);
+  assert.match(projectHtml, /eRsGyueVLvQ/);
   assert.match(projectHtml, /\/images\/unsplash\/xVyR9Tkl23c\.jpg/);
   assert.match(projectHtml, /<h2>Project information<\/h2>/);
   assert.match(projectHtml, /<blockquote>/);
@@ -133,7 +126,9 @@ test("server-renders project, about, and not-found routes", async () => {
   assert.match(projectHtml, /accessible playback controls/);
   assert.match(projectHtml, /selected detail views/);
   assert.match(projectHtml, /href="\/projects\/project-02\/"[^>]*>Previous/);
-  assert.match(projectHtml, /href="\/projects\/project-04\/"[^>]*>Next/);
+  assert.doesNotMatch(projectHtml, /Next —/);
+  assert.match(fallbackSocialHtml, /href="\/projects\/project-01\/"[^>]*>Previous/);
+  assert.match(fallbackSocialHtml, /href="\/projects\/project-03\/"[^>]*>Next/);
   assert.equal(
     getMetaContent(projectHtml, "property", "og:image"),
     "https://maxpfennig.haus/make-placid-portfolio/social/projects/project-03.png",
@@ -150,13 +145,7 @@ test("server-renders project, about, and not-found routes", async () => {
   assert.equal(getMetaContent(fallbackSocialHtml, "property", "og:image:width"), "1200");
   assert.equal(getMetaContent(fallbackSocialHtml, "property", "og:image:height"), "630");
   assert.equal(getMetaContent(fallbackSocialHtml, "name", "twitter:image"), "https://maxpfennig.haus/make-placid-portfolio/og.png");
-  assert.match(lastCuratedHtml, /href="\/projects\/project-06\/"[^>]*>Previous/);
-  assert.doesNotMatch(lastCuratedHtml, /Next —/);
-  assert.doesNotMatch(lastCuratedHtml, /href="\/projects\/project-08\/"/);
-  assert.match(directOnlyHtml, /Project 08 — Direct Link/);
-  assert.doesNotMatch(directOnlyHtml, /Previous —|Next —/);
-  assert.doesNotMatch(directOnlyHtml, /class="project-navigation"/);
-  assert.match(projectHtml, /aria-label="Play I Am Easy To Find, a film by Mike Mills and The National"/);
+  assert.match(projectHtml, /aria-label="Play Sintel, an open movie by the Blender Foundation"/);
   assert.doesNotMatch(projectHtml, /youtube-nocookie\.com\/embed/);
   assert.doesNotMatch(projectHtml, /M7lc1UVf-VE|Google Developers/);
   assert.match(aboutHtml, /<button id="site-about-close" class="site-link" type="button">Close<\/button>/);
@@ -211,7 +200,7 @@ test("publishes search-engine discovery routes", async () => {
 
   assert.match(robots, /Sitemap: https:\/\/maxpfennig\.haus\/make-placid-portfolio\/sitemap\.xml/);
   assert.match(sitemap, /<loc>https:\/\/maxpfennig\.haus\/make-placid-portfolio\/projects\/project-03<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/maxpfennig\.haus\/make-placid-portfolio\/projects\/project-08<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/maxpfennig\.haus\/make-placid-portfolio\/projects\/project-01<\/loc>/);
 });
 
 test("ships a verified and maintainable publication path", async () => {

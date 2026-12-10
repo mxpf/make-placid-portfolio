@@ -37,10 +37,10 @@ media:
   - kind: youtube
     id: "03-youtube"
     ratio: "16 / 9"
-    youtubeId: "ifElv18k2O8"
+    youtubeId: "eRsGyueVLvQ"
     poster: "/images/unsplash/a4gn0tegY_g.jpg"
-    title: "I Am Easy To Find, a film by Mike Mills and The National"
-    caption: "Black-and-white film by Mike Mills for The National."
+    title: "Sintel, an open movie by the Blender Foundation"
+    caption: "*Sintel* (2010) by the Blender Foundation, shared under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)."
   - kind: image-row
     id: "03-row"
     height: "520px"
@@ -81,7 +81,7 @@ media:
 
 # Project 03 — Complete Case Study
 
-This project demonstrates the complete content system in one place: editorial copy, still imagery, hosted video, an embedded YouTube film, varied proportions, and optional captions.
+This project demonstrates the complete content system in one place: editorial copy, still imagery, hosted video, an embedded, openly licensed film, varied proportions, and optional captions.
 
 ## Project information
 

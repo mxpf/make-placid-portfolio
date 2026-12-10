@@ -1,42 +1,4 @@
 {
-  "/images/unsplash/8roGGOgcVfg.jpg": {
-    "width": 1800,
-    "height": 2400,
-    "sourceHash": "d914434b46b9dda03b0822f7fe8328a8b52d23ed3c26d27aaa61324f08cb51da",
-    "sources": [
-      {
-        "src": "/images/responsive/unsplash/8roGGOgcVfg-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/responsive/unsplash/8roGGOgcVfg-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/responsive/unsplash/8roGGOgcVfg-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/images/unsplash/Afqw8XrP1V8.jpg": {
-    "width": 1800,
-    "height": 1200,
-    "sourceHash": "107db8e5c90f771aafb655524026be613d77a3eeb2b2967a80c030b31da1707c",
-    "sources": [
-      {
-        "src": "/images/responsive/unsplash/Afqw8XrP1V8-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/responsive/unsplash/Afqw8XrP1V8-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/responsive/unsplash/Afqw8XrP1V8-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
   "/images/unsplash/JMD2xOvcLVw.jpg": {
     "width": 1800,
     "height": 2689,
@@ -94,25 +56,6 @@
       }
     ]
   },
-  "/images/unsplash/Qt0ogPnhGWY.jpg": {
-    "width": 1800,
-    "height": 2250,
-    "sourceHash": "f191208c015d3b03f641905ce7ad7bbfa3df040a14c45e1ec75f29d687e88d57",
-    "sources": [
-      {
-        "src": "/images/responsive/unsplash/Qt0ogPnhGWY-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/responsive/unsplash/Qt0ogPnhGWY-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/responsive/unsplash/Qt0ogPnhGWY-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
   "/images/unsplash/_OYIxRbFBNw.jpg": {
     "width": 1800,
     "height": 2700,
@@ -128,25 +71,6 @@
       },
       {
         "src": "/images/responsive/unsplash/_OYIxRbFBNw-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/images/unsplash/_hQfqHt0MTg.jpg": {
-    "width": 1800,
-    "height": 2700,
-    "sourceHash": "2fa3e34aed4a7eb06a56ca0cac03ecd8cc63173b7aafd5fbcc125505a1940e1e",
-    "sources": [
-      {
-        "src": "/images/responsive/unsplash/_hQfqHt0MTg-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/responsive/unsplash/_hQfqHt0MTg-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/responsive/unsplash/_hQfqHt0MTg-1440.webp",
         "width": 1440
       }
     ]
@@ -242,63 +166,6 @@
       },
       {
         "src": "/images/responsive/unsplash/h2coDswHOAw-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/images/unsplash/hxi_yRxODNc.jpg": {
-    "width": 1800,
-    "height": 2700,
-    "sourceHash": "261e8c8bf3ffa4e67324215c0be9b5859096e72ac844e60d870dd956e64365d1",
-    "sources": [
-      {
-        "src": "/images/responsive/unsplash/hxi_yRxODNc-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/responsive/unsplash/hxi_yRxODNc-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/responsive/unsplash/hxi_yRxODNc-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/images/unsplash/kXC0dbqtRe4.jpg": {
-    "width": 1800,
-    "height": 2700,
-    "sourceHash": "695e6f4684f1acf0ba598f28bbc41db658601711c720b36e5ea9aa72c6bba3e9",
-    "sources": [
-      {
-        "src": "/images/responsive/unsplash/kXC0dbqtRe4-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/responsive/unsplash/kXC0dbqtRe4-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/responsive/unsplash/kXC0dbqtRe4-1440.webp",
-        "width": 1440
-      }
-    ]
-  },
-  "/images/unsplash/rFRfxVM606s.jpg": {
-    "width": 1800,
-    "height": 2700,
-    "sourceHash": "f842879975991bfc2f1ae2de8268313aae095077d654efca6eb8e1e750dc5208",
-    "sources": [
-      {
-        "src": "/images/responsive/unsplash/rFRfxVM606s-480.webp",
-        "width": 480
-      },
-      {
-        "src": "/images/responsive/unsplash/rFRfxVM606s-960.webp",
-        "width": 960
-      },
-      {
-        "src": "/images/responsive/unsplash/rFRfxVM606s-1440.webp",
         "width": 1440
       }
     ]
