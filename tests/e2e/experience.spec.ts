@@ -1,3 +1,6 @@
+import { readFileSync as readSite } from "node:fs";
+import { parse as parseSite } from "yaml";
+const settings = parseSite(readSite("content/site.yml", "utf8"));
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
@@ -22,7 +25,7 @@ test("theme toggle switches palettes and persists across navigation", async ({ p
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(toggle).toHaveAccessibleName("Switch to light theme");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("link", { name: "About & contact" }).click();
+  await page.getByRole("link", { name: settings.aboutLabel }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -121,9 +124,9 @@ test("About closes back to the previous homepage position", async ({ page }) => 
   await page.goto("/");
   await page.evaluate(() => window.scrollTo(0, Math.min(900, Math.floor((document.documentElement.scrollHeight - window.innerHeight) / 2))));
   const before = await page.evaluate(() => window.scrollY);
-  await page.getByRole("link", { name: "About & contact" }).click();
+  await page.getByRole("link", { name: settings.aboutLabel }).click();
   await expect(page).toHaveURL(/\/about\/$/);
-  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: settings.closeLabel }).click();
   await expect(page).toHaveURL("/");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(Math.max(0, before - 2));
 });
@@ -140,9 +143,9 @@ test("About remembers the position before app scripts load", async ({ page }) =>
   expect(before).toBeGreaterThan(0);
 
   loadScripts = true;
-  await page.getByRole("link", { name: "About & contact" }).click();
+  await page.getByRole("link", { name: settings.aboutLabel }).click();
   await expect(page).toHaveURL(/\/about\/$/);
-  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: settings.closeLabel }).click();
   await expect(page).toHaveURL("/");
   await expect.poll(() => scrollDistance(page, before)).toBeLessThanOrEqual(2);
 });
@@ -157,12 +160,12 @@ test("About can close before its own app scripts load", async ({ page }) => {
     return window.scrollY;
   });
   expect(before).toBeGreaterThan(0);
-  await page.getByRole("link", { name: "About & contact" }).click();
+  await page.getByRole("link", { name: settings.aboutLabel }).click();
   await expect(page).toHaveURL(/\/about\/$/);
   await page.waitForLoadState("load");
 
   loadScripts = true;
-  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: settings.closeLabel }).click();
   await expect(page).toHaveURL("/");
   await expect.poll(() => scrollDistance(page, before)).toBeLessThanOrEqual(2);
 });
@@ -175,14 +178,14 @@ test("About restores the position when the return page grows", async ({ page }) 
     return window.scrollY;
   });
   expect(before).toBeGreaterThan(0);
-  await page.getByRole("link", { name: "About & contact" }).click();
+  await page.getByRole("link", { name: settings.aboutLabel }).click();
   await expect(page).toHaveURL(/\/about\/$/);
   // Close must use the hydrated handler (a client navigation that keeps the injected
   // style), not the pre-hydration fallback, which reloads the page.
   await waitForHydration(page, "site-about-close");
 
   const stylesheet = await page.addStyleTag({ content: ".home-grid { height: 100vh; overflow: clip; }" });
-  await page.getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: settings.closeLabel }).click();
   await expect(page).toHaveURL("/");
   await expect(page.locator(".home-grid")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight)).toBeLessThan(before);
@@ -363,7 +366,7 @@ test("homepage thumbnails stay fully visible while scrolling", async ({ page }) 
 test("About publishes route-specific social metadata", async ({ page }) => {
   await page.goto("/about/");
   await expect(page.locator("meta[property='og:url']")).toHaveAttribute("content", /\/about\/$/);
-  await expect(page.locator("meta[property='og:title']")).toHaveAttribute("content", /About & contact/);
+  await expect(page.locator("meta[property='og:title']")).toHaveAttribute("content", `${settings.aboutLabel} — ${settings.name}`);
 });
 
 // React attaches its props to an element when it hydrates.

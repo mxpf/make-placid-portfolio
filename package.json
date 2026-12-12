@@ -14,6 +14,8 @@
     "verify:export": "node scripts/verify-static-export.mjs",
     "test": "npm run build && npm run verify:export && node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
+    "check:installation": "node scripts/check-installation.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:all",
     "test:all": "npm test && npm run test:e2e",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -21,6 +23,7 @@
     "audit:full": "npm audit --audit-level=high"
   },
   "dependencies": {
+    "@make-placid/core": "file:packages/core",
     "@mxpf/write-placid-core": "https://github.com/mxpf/write-placid/releases/download/v1.6.0/mxpf-write-placid-core-1.6.0.tgz",
     "marked": "^18.0.14",
     "next": "16.4.6",

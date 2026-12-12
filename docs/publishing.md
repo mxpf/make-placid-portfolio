@@ -2,6 +2,14 @@
 
 `npm run build` writes a static site to `out/`. It needs no database or server, so any static host will do. The template includes a GitHub Pages workflow that does the whole job.
 
+## Shared portfolio code
+
+The starter uses the local `@make-placid/core` package in `packages/core`. It owns project visibility and ordering, responsive media, motion preferences, reveal timing and Windows export paths. The app supplies the content, layout, image sizes, motion key and site URL. Update those in the app. Never copy a client portfolio or a private branch into the public template. A draft flag affects the export only. Git history still contains tracked drafts and originals.
+
+For a shared change, increment the core version and update the local lockfile. Run `npm ci` and `npm run check`. Pack only `packages/core` with `npm pack ./packages/core --pack-destination <private-checkout>/vendor`. Install that archive in the consumer and record the source commit. Run `npm run check:installation -- <private-checkout>` here with a disposable trusted checkout. This performs a clean consumer install, checks that the package files match, runs the template checks and requires the portfolio release tests. Public CI needs no access to private source.
+
+Compare the export to the last good build before release. Restore the previous consumer archive, dependency, lockfile and adapters together to roll back. Neither check publishes anything.
+
 ## GitHub Pages
 
 1. In your repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.

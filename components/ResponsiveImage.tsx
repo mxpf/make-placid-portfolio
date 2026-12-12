@@ -1,3 +1,4 @@
+import { responsiveSource } from "@make-placid/core/reader";
 import type { CSSProperties } from "react";
 import imageManifest from "@/public/images/responsive/manifest.json";
 import { withBasePath } from "@/lib/base-path";
@@ -34,10 +35,7 @@ export function ResponsiveImage({
   ariaHidden = false,
 }: ResponsiveImageProps) {
   const entry = manifest[src];
-  const srcSet = entry?.sources
-    .map((source) => `${withBasePath(source.src)} ${source.width}w`)
-    .join(", ");
-  const fallbackSrc = withBasePath(entry?.sources.at(-1)?.src ?? src);
+  const { srcSet, fallbackSrc } = responsiveSource(entry, src, withBasePath);
 
   return (
     // A build-time WebP/srcset pipeline replaces Next's runtime image service.

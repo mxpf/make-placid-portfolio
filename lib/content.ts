@@ -1,3 +1,5 @@
+import { publishedProjects, listedProjects } from "@make-placid/core/projects";
+import { parseProjectFile } from "@make-placid/core/projects";
 import { parse as parseYaml } from "yaml";
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
@@ -198,12 +200,6 @@ const projectFiles = Object.fromEntries(
 const aboutSource = readFileSync(path.join(contentRoot, "about.md"), "utf8");
 const siteSource = readFileSync(path.join(contentRoot, "site.yml"), "utf8");
 
-function parseProjectFile(source: string) {
-  const match = source.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!match) throw new Error("Project files must begin with YAML frontmatter.");
-  return { data: parseYaml(match[1]), content: match[2] };
-}
-
 function readProject(slug: string): Project {
   const source = projectFiles[slug];
   if (!source) throw new Error(`Unknown project: ${slug}`);
@@ -244,16 +240,7 @@ function readProject(slug: string): Project {
 }
 
 export function getProjects() {
-  const projects = Object.keys(projectFiles)
-    .map((slug) => readProject(slug))
-    .filter((project) => project.published)
-    .sort((a, b) => a.order - b.order);
-  const orders = new Map<number, string>();
-  for (const project of projects) {
-    const existing = orders.get(project.order);
-    if (existing) throw new Error(`Duplicate project order ${project.order}: ${existing} and ${project.slug}`);
-    orders.set(project.order, project.slug);
-  }
+  const projects = publishedProjects(Object.keys(projectFiles).map(readProject));
   return projects;
 }
 
@@ -262,7 +249,7 @@ export function getFeaturedProjects() {
 }
 
 export function getCuratedProjects() {
-  return getProjects().filter((project) => project.featured);
+  return listedProjects(getProjects());
 }
 
 export function getProject(slug: string) {

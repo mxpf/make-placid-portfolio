@@ -1,0 +1,22 @@
+{
+  "name": "@make-placid/core",
+  "version": "2.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "*.mjs",
+    "*.d.mts"
+  ],
+  "exports": {
+    "./projects": "./projects.mjs",
+    "./media": "./media.mjs",
+    "./motion": "./motion.mjs",
+    "./reader": "./reader.mjs",
+    "./segments": "./segments.mjs"
+  },
+  "peerDependencies": {
+    "yaml": "^2.9.0",
+    "sharp": "^0.35.5"
+  }
+}

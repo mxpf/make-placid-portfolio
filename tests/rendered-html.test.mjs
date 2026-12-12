@@ -1,7 +1,14 @@
+import { parse } from "yaml";
+import { renderInlineMarkdown } from "../lib/markdown.ts";
+import { parseProjectFile } from "@make-placid/core/projects";
+
 import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 
+const settings = parse(await readFile(new URL("../content/site.yml", import.meta.url), "utf8"));
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || settings.url).replace(/\/+$/, "");
+const escape = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
 const templateRoot = new URL("../", import.meta.url);
 const previewRoot = new URL("../app/_sites-preview/", import.meta.url);
 
@@ -65,20 +72,21 @@ test("server-renders the portfolio home page", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Make Placid<\/title>/i);
-  assert.match(html, />Make Placid<\/a>/);
-  assert.match(html, />About &amp; contact<\/a>/);
+  assert.ok(html.includes(`<title>${escape(settings.name)}</title>`));
+  assert.ok(html.includes(`>${escape(settings.name)}</a>`));
+  assert.ok(html.includes(`>${escape(settings.aboutLabel)}</a>`));
   assert.equal((html.match(/href="\/projects\/project-\d{2}\/"/g) ?? []).length, 3);
   assert.match(html, /srcSet="\/images\/responsive\/unsplash\//);
-  assert.match(html, /id="home-intro-title">A simple, fast portfolio you can fork and make your own\.<\/h1>/);
-  assert.match(html, /add your images, and publish a <a href="https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports" rel="noreferrer">static site<\/a> on GitHub Pages or any web host\./);
+  if (settings.homepageTitle || settings.homepageIntro) assert.ok(html.includes(`id="home-intro-title">${escape(settings.homepageTitle ?? settings.name)}</h1>`));
+  if (settings.homepageIntro) assert.ok(html.includes(renderInlineMarkdown(settings.homepageIntro)));
   assert.match(html, /class="home-project home-project--lead"/);
   assert.doesNotMatch(html, /class="home-project[^"]*"[^>]*data-reveal/);
-  assert.equal((html.match(/class="home-project-label"/g) ?? []).length, 3);
-  assert.equal((html.match(/class="home-project-subtitle"/g) ?? []).length, 3);
+  assert.equal((html.match(/class="home-project-label"/g) ?? []).length, settings.showProjectLabels ? 3 : 0);
+  assert.equal((html.match(/class="home-project-subtitle"/g) ?? []).length, settings.showProjectLabels ? 3 : 0);
   assert.equal((html.match(/class="home-project-image home-project-image--rollover"/g) ?? []).length, 1);
   assert.match(html, /rel="icon"/);
-  const rootClasses = html.match(/<html lang="en" class="([^"]+)" data-theme="light">/)?.[1].split(/\s+/);
+  assert.ok(html.includes(`<html lang="${escape(settings.language ?? "en")}"`));
+  const rootClasses = html.match(/<html lang="[^"]+" class="([^"]+)" data-theme="light">/)?.[1].split(/\s+/);
   assert.ok(rootClasses, "The document applies a font class");
   const stylesheets = [...html.matchAll(/<link rel="stylesheet" href="(\/_next\/static\/[^"?#]+\.css)"/g)];
   const compiledStyles = await Promise.all(stylesheets.map(([, href]) =>
@@ -89,7 +97,7 @@ test("server-renders the portfolio home page", async () => {
   )), "A class applied to the document defines the exported Instrument Sans variable");
   assert.match(html, /<link rel="preload" href="\/_next\/static\/media\/[^"]+\.woff2" as="font" crossorigin="" type="font\/woff2"\/>/);
   assert.match(html, /property="og:image"/);
-  assert.match(html, /<section class="home-intro" aria-labelledby="home-intro-title">/);
+  if (settings.homepageTitle || settings.homepageIntro) assert.match(html, /<section class="home-intro" aria-labelledby="home-intro-title">/);
   assert.doesNotMatch(html, /<section class="home-intro"[^>]*data-reveal/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
@@ -131,27 +139,27 @@ test("server-renders project, about, and not-found routes", async () => {
   assert.match(fallbackSocialHtml, /href="\/projects\/project-03\/"[^>]*>Next/);
   assert.equal(
     getMetaContent(projectHtml, "property", "og:image"),
-    "https://maxpfennig.haus/make-placid-portfolio/social/projects/project-03.png",
+    siteUrl + "/social/projects/project-03.png",
   );
   assert.equal(getMetaContent(projectHtml, "property", "og:image:width"), "1200");
   assert.equal(getMetaContent(projectHtml, "property", "og:image:height"), "630");
-  assert.equal(getMetaContent(projectHtml, "name", "twitter:image"), "https://maxpfennig.haus/make-placid-portfolio/social/projects/project-03.png");
+  assert.equal(getMetaContent(projectHtml, "name", "twitter:image"), siteUrl + "/social/projects/project-03.png");
   assert.equal(getMetaContent(projectHtml, "name", "twitter:image:width"), "1200");
   assert.equal(getMetaContent(projectHtml, "name", "twitter:image:height"), "630");
   assert.equal(
     getMetaContent(fallbackSocialHtml, "property", "og:image"),
-    "https://maxpfennig.haus/make-placid-portfolio/og.png",
+    siteUrl + "/og.png",
   );
   assert.equal(getMetaContent(fallbackSocialHtml, "property", "og:image:width"), "1200");
   assert.equal(getMetaContent(fallbackSocialHtml, "property", "og:image:height"), "630");
-  assert.equal(getMetaContent(fallbackSocialHtml, "name", "twitter:image"), "https://maxpfennig.haus/make-placid-portfolio/og.png");
+  assert.equal(getMetaContent(fallbackSocialHtml, "name", "twitter:image"), siteUrl + "/og.png");
   assert.match(projectHtml, /aria-label="Play Sintel, an open movie by the Blender Foundation"/);
   assert.doesNotMatch(projectHtml, /youtube-nocookie\.com\/embed/);
   assert.doesNotMatch(projectHtml, /M7lc1UVf-VE|Google Developers/);
-  assert.match(aboutHtml, /<button id="site-about-close" class="site-link" type="button">Close<\/button>/);
+  assert.ok(aboutHtml.includes(`<button id="site-about-close" class="site-link" type="button">${escape(settings.closeLabel)}</button>`));
   assert.match(aboutHtml, /portfolio template for designers, artists, photographers, architects, and creative practices/);
   assert.match(aboutHtml, /<span class="hanging-quote">“<\/span>/);
-  assert.match(aboutHtml, /<h1 class="visually-hidden">About &amp; contact<\/h1>/);
+  assert.ok(aboutHtml.includes(`<h1 class="visually-hidden">${escape(settings.aboutLabel)}</h1>`));
   assert.match(notFoundHtml, /404 — Page not found\./);
   assert.match(notFoundHtml, /Return home\./);
 });
@@ -203,9 +211,9 @@ test("publishes search-engine discovery routes", async () => {
     sitemapResponse.text(),
   ]);
 
-  assert.match(robots, /Sitemap: https:\/\/maxpfennig\.haus\/make-placid-portfolio\/sitemap\.xml/);
-  assert.match(sitemap, /<loc>https:\/\/maxpfennig\.haus\/make-placid-portfolio\/projects\/project-03<\/loc>/);
-  assert.match(sitemap, /<loc>https:\/\/maxpfennig\.haus\/make-placid-portfolio\/projects\/project-01<\/loc>/);
+  assert.ok(robots.includes("Sitemap: " + siteUrl + "/sitemap.xml"));
+  assert.ok(sitemap.includes(`<loc>${siteUrl}/projects/project-03</loc>`));
+  assert.ok(sitemap.includes(`<loc>${siteUrl}/projects/project-01</loc>`));
 });
 
 test("ships a verified and maintainable publication path", async () => {
@@ -214,7 +222,7 @@ test("ships a verified and maintainable publication path", async () => {
     readFile(new URL("../next.config.ts", import.meta.url), "utf8"),
     readFile(new URL("../lib/base-path.ts", import.meta.url), "utf8"),
     readFile(new URL("../scripts/verify-static-export.mjs", import.meta.url), "utf8"),
-    readFile(new URL("../scripts/prune-responsive-source-images.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../packages/core/media.mjs", import.meta.url), "utf8"),
     readFile(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8"),
     readFile(new URL("../.github/workflows/dependency-audit.yml", import.meta.url), "utf8"),
     readFile(new URL("../.github/workflows/quality.yml", import.meta.url), "utf8"),
@@ -268,6 +276,7 @@ test("keeps configured local media and responsive-image metadata valid", async (
 
   for (const projectFile of projectFiles) {
     const source = await readFile(projectFile, "utf8");
+    if (!parseProjectFile(source).data.published) continue;
     const mediaPaths = [...source.matchAll(/(?:src|hoverSrc|poster|socialImage):\s*"(\/[^"]+)"/g)]
       .map((match) => match[1]);
     const socialImagePaths = [...source.matchAll(/socialImage:\s*"(\/[^"]+)"/g)]
@@ -282,6 +291,7 @@ test("keeps configured local media and responsive-image metadata valid", async (
 
     for (const socialImagePath of socialImagePaths) {
       const card = await readFile(new URL("../public" + socialImagePath, import.meta.url));
+      assert.deepEqual(await readFile(new URL("../out" + socialImagePath, import.meta.url)), card);
       assert.equal(card.readUInt32BE(16), 1200, socialImagePath + " should be 1200px wide");
       assert.equal(card.readUInt32BE(20), 630, socialImagePath + " should be 630px tall");
     }
@@ -334,12 +344,12 @@ test("keeps identity copy in the content layer", async () => {
   assert.match(projectPage, /getCuratedProjects\(\)/);
   assert.doesNotMatch(`${page}${projectPage}`, /getFeaturedProjects\(\)/);
   assert.match(layout, /getSiteConfig\(\)/);
-  assert.match(siteConfig, /name: "Make Placid"/);
-  assert.match(siteConfig, /homepageTitle:/);
-  assert.match(siteConfig, /homepageIntro:/);
-  assert.match(siteConfig, /\[static site\]\(https:\/\/nextjs\.org\/docs\/app\/guides\/static-exports\)/);
-  assert.match(siteConfig, /showProjectLabels: true/);
-  assert.match(siteConfig, /socialImageAlt:/);
+  assert.ok(parse(siteConfig).name.trim());
+  assert.equal(typeof (settings.homepageTitle ?? ""), "string");
+  assert.equal(typeof (settings.homepageIntro ?? ""), "string");
+  assert.ok(renderInlineMarkdown(settings.homepageIntro ?? "").length || !settings.homepageIntro);
+  assert.equal(typeof (settings.showProjectLabels ?? false), "boolean");
+  assert.equal(typeof (settings.socialImageAlt ?? ""), "string");
   assert.doesNotMatch(`${page}${layout}${chrome}`, /Make Placid/);
   assert.match(transitionLink, /router\.push\(href\)/);
   assert.match(contentLibrary, /getCuratedProjects/);
